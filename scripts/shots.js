@@ -3,7 +3,7 @@
 const puppeteer = require(process.env.PUPPETEER_PATH || 'puppeteer-core');
 const fs = require('fs');
 const BASE = process.argv[2] || 'http://localhost:8080';
-const OUT = __dirname + '/../shots';
+const OUT = process.env.SHOTS_OUT || (__dirname + '/../shots');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function returnVisit(page, browser) {
   await page.goto(BASE + '/', { waitUntil: 'networkidle0' });

@@ -75,6 +75,7 @@ async function chatJson(messages, { maxTokens = 600, temperature = 0.9, timeoutM
   let lastErr;
   // if every model is cooling down after a 429, wait (briefly) for the first one to free up
   const soonest = Math.min(...models.map((m) => cooldown.get(m) || 0));
+  if (soonest - Date.now() > 10000) return null; // long backoff (402/401/403): fail fast, caller uses canned lines
   if (soonest > Date.now()) await new Promise((r) => setTimeout(r, Math.min(9000, soonest - Date.now() + 150)));
   const order = [...models].sort((a, b) => (cooldown.get(a) || 0) - (cooldown.get(b) || 0));
   for (const model of order) {
@@ -95,9 +96,9 @@ async function chatJson(messages, { maxTokens = 600, temperature = 0.9, timeoutM
       });
       clearTimeout(timer);
       if (res.status === 402 || res.status === 401 || res.status === 403) {
-        // out of credits / no access: don't hammer it every turn, back off for 5 minutes
+        // out of credits / no access: don't hammer it every turn, back off for 2 minutes
         const txt = (await res.text()).slice(0, 160);
-        cooldown.set(model, Date.now() + 5 * 60 * 1000);
+        cooldown.set(model, Date.now() + 2 * 60 * 1000);
         lastErr = new Error(`${model} ${res.status}: ${txt}`);
         lastStatus = res.status;
         continue;
