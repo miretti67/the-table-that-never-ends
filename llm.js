@@ -57,6 +57,9 @@ async function discover() {
 const models = (env.LLM_MODEL || preset.models).split(/[,;]/).map((s) => s.trim()).filter(Boolean);
 const latencies = [];
 const cooldown = new Map(); // model -> until timestamp (after a 429)
+let lastStatus = null;
+// json_object mode: on for groq/openrouter, off for Ollama (unsupported there); override with LLM_JSON_MODE=1/0
+const jsonMode = env.LLM_JSON_MODE ? env.LLM_JSON_MODE === '1' : !/ollama/.test(provider);
 
 function extractJson(text) {
   if (!text) return null;
@@ -76,7 +79,9 @@ async function chatJson(messages, { maxTokens = 600, temperature = 0.9, timeoutM
   const order = [...models].sort((a, b) => (cooldown.get(a) || 0) - (cooldown.get(b) || 0));
   for (const model of order) {
     if ((cooldown.get(model) || 0) > Date.now()) continue;
-    const body = { model, messages, max_tokens: maxTokens, temperature, response_format: { type: 'json_object' } };
+    const body = { model, messages, max_tokens: maxTokens, temperature };
+    // Ollama Cloud doesn't support structured outputs, so only ask for json_object where it's known to work.
+    if (jsonMode) body.response_format = { type: 'json_object' };
     if (/gpt-oss/.test(model)) body.reasoning_effort = 'low';
     const t0 = Date.now();
     try {
@@ -89,6 +94,14 @@ async function chatJson(messages, { maxTokens = 600, temperature = 0.9, timeoutM
         signal: ctrl.signal,
       });
       clearTimeout(timer);
+      if (res.status === 402 || res.status === 401 || res.status === 403) {
+        // out of credits / no access: don't hammer it every turn, back off for 5 minutes
+        const txt = (await res.text()).slice(0, 160);
+        cooldown.set(model, Date.now() + 5 * 60 * 1000);
+        lastErr = new Error(`${model} ${res.status}: ${txt}`);
+        lastStatus = res.status;
+        continue;
+      }
       if (res.status === 429 || res.status >= 500) {
         const txt = await res.text();
         const wait = Number((txt.match(/try again in ([\d.]+)s/) || [])[1] || 20);
@@ -113,7 +126,7 @@ async function chatJson(messages, { maxTokens = 600, temperature = 0.9, timeoutM
 function stats() {
   const ms = latencies.map((l) => l.ms).sort((a, b) => a - b);
   const q = (p) => (ms.length ? ms[Math.min(ms.length - 1, Math.floor(p * ms.length))] : null);
-  return { provider, connector: preset.connector, base: preset.base && preset.base.replace(/conn_[^/]+/, 'conn_…'), models, calls: ms.length, p50_ms: q(0.5), p90_ms: q(0.9), max_ms: ms[ms.length - 1] || null };
+  return { provider, connector: preset.connector, base: preset.base && preset.base.replace(/conn_[^/]+/, 'conn_…'), models, calls: ms.length, lastStatus, jsonMode, p50_ms: q(0.5), p90_ms: q(0.9), max_ms: ms[ms.length - 1] || null };
 }
 
 module.exports = { chatJson, stats, provider, isMock: provider === 'mock' };
