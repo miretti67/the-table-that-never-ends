@@ -10,10 +10,10 @@
     "stampLine": "That settles it. You are expected at a table in {country}, {continent}. They already set a place for the {role}. Try not to start anything before the soup arrives."
   },
   "flow": [
+    "address",
     "carry_on",
     "family_role",
     "age_felt",
-    "address",
     "yearly_gossip",
     "comfort_food",
     "handle_drama",
@@ -21,8 +21,46 @@
   ],
   "questions": [
     {
-      "id": "carry_on",
+      "id": "address",
       "order": 1,
+      "type": "quick_pick",
+      "prompt": "How should the family address you?",
+      "sets": "address",
+      "passportField": "passport.address",
+      "allowCustom": true,
+      "customLabel": "Say something else",
+      "customPrompt": "Type how the family should address you.",
+      "customSetsValue": "custom",
+      "officerNote": "This only changes the words they use. The passport photo is the same plain silhouette for everyone.",
+      "passportPhoto": {
+        "art": "plain_silhouette_with_stamp",
+        "genderedArt": false,
+        "note": "Always one plain silhouette with a stamp. No gendered art, no icon ids. This step never changes images — only the words relatives use at the table."
+      },
+      "answers": [
+        {
+          "id": "man",
+          "label": "Call me son/nephew",
+          "setsValue": "man",
+          "address": "Relatives address the guest with this family's usual words for a man (son, nephew, and whatever else this house would actually say)."
+        },
+        {
+          "id": "woman",
+          "label": "Call me daughter/niece",
+          "setsValue": "woman",
+          "address": "Relatives address the guest with this family's usual words for a woman (daughter, niece, and whatever else this house would actually say)."
+        },
+        {
+          "id": "guess",
+          "label": "Let them guess",
+          "setsValue": "guess",
+          "address": "Relatives use neutral terms, but may occasionally get it wrong and argue about it playfully — for example, grandma insists you are someone else's son."
+        }
+      ]
+    },
+    {
+      "id": "carry_on",
+      "order": 2,
       "prompt": "What's in your carry-on?",
       "sets": "secret",
       "allowCustom": false,
@@ -56,7 +94,7 @@
     },
     {
       "id": "family_role",
-      "order": 2,
+      "order": 3,
       "prompt": "Who are you to this family?",
       "sets": "role",
       "allowCustom": false,
@@ -90,7 +128,7 @@
     },
     {
       "id": "age_felt",
-      "order": 3,
+      "order": 4,
       "prompt": "How old do you feel?",
       "sets": "age",
       "allowCustom": false,
@@ -119,44 +157,6 @@
           "label": "A grandparent",
           "setsValue": "grandparent",
           "age": "A grandparent: due respect, a comfortable chair, and the right to tell a story that may not be true."
-        }
-      ]
-    },
-    {
-      "id": "address",
-      "order": 4,
-      "type": "quick_pick",
-      "prompt": "How should the family address you?",
-      "sets": "address",
-      "passportField": "passport.address",
-      "allowCustom": true,
-      "customLabel": "Say something else",
-      "customPrompt": "Type how the family should address you.",
-      "customSetsValue": "custom",
-      "officerNote": "This only changes the words they use. The passport photo is the same plain silhouette for everyone.",
-      "passportPhoto": {
-        "art": "plain_silhouette_with_stamp",
-        "genderedArt": false,
-        "note": "Always one plain silhouette with a stamp. No gendered art, no icon ids. This step never changes images — only the words relatives use at the table."
-      },
-      "answers": [
-        {
-          "id": "man",
-          "label": "Call me son/nephew",
-          "setsValue": "man",
-          "address": "Relatives address the guest with this family's usual words for a man (son, nephew, and whatever else this house would actually say)."
-        },
-        {
-          "id": "woman",
-          "label": "Call me daughter/niece",
-          "setsValue": "woman",
-          "address": "Relatives address the guest with this family's usual words for a woman (daughter, niece, and whatever else this house would actually say)."
-        },
-        {
-          "id": "guess",
-          "label": "Let them guess",
-          "setsValue": "guess",
-          "address": "Relatives use neutral terms, but may occasionally get it wrong and argue about it playfully — for example, grandma insists you are someone else's son."
         }
       ]
     },

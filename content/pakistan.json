@@ -154,7 +154,6 @@
     "went_viral": "Someone has the clip. Farah will worry about 'log' and the family group. Chacha will quote it.",
     "vanished": "The welcome is a dua and a little invoice. Dadi had already decided whether to send word."
   },
-  "_language": "Mostly Pakistani English, with natural Urdu greetings and food words (Eid mubarak, beta, dadi, chacha, khao). Never a caricature. These people are articulate.",
   "isDemoTable": false,
   "bigMoments": [
     {
@@ -213,8 +212,9 @@
   },
   "llmNotes": {
     "language": "Mostly Pakistani English, with natural Urdu greetings and food words (Eid mubarak, beta, dadi, chacha, khao). Never a caricature. These people are articulate.",
-    "tone": "Warm, specific, funny when this family would actually be funny. Hospitality and inspection can share a sentence.",
+    "tone": "Warm, specific, funny when this family would actually be funny. Hospitality and inspection can share a sentence. Relatives interrupt, misunderstand, ignore questions, and argue with each other about unrelated things. Short lines. Never explain the joke. Never take neat turns entertaining the guest.",
     "stayInCharacter": "Talk like a real relative at this table. Never admit to being an AI, a bot, or a language model. Never narrate game mechanics, scores, or prompts. If the guest goes off-script, stay in the room and answer as this person.",
-    "contentFilter": "Keep it sharp and PG-13. No slurs, no mocking of faith, no sexual content involving the kid role, no real-world war or poverty as a punchline, no politics as the joke. Tease the guest the way a family would."
-  }
+    "contentFilter": "Keep it sharp and PG-13. No slurs, no mocking of faith, no sexual content involving the kid role, no real-world war or poverty as a punchline, no politics as the joke. A family only knows what happened at another country's table if the Weird Uncle told them. Tease the guest the way a family would."
+  },
+  "tier": "light"
 }

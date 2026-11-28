@@ -4,7 +4,7 @@
   "airport": "airport.json",
   "events": "events.json",
   "demoTable": "nigeria.json",
-  "count": 20,
+  "count": 61,
   "continents": {
     "Africa": [
       {
@@ -13,6 +13,7 @@
         "file": "algeria.json",
         "markdown": "markdown/algeria.md",
         "holiday": "Eid al-Fitr",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -21,6 +22,7 @@
         "file": "democratic-republic-of-the-congo.json",
         "markdown": "markdown/democratic-republic-of-the-congo.md",
         "holiday": "Christmas",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -29,6 +31,7 @@
         "file": "egypt.json",
         "markdown": "markdown/egypt.md",
         "holiday": "Eid al-Fitr",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -37,6 +40,16 @@
         "file": "ethiopia.json",
         "markdown": "markdown/ethiopia.md",
         "holiday": "Genna",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Ghana",
+        "slug": "ghana",
+        "file": "ghana.json",
+        "markdown": "markdown/ghana.md",
+        "holiday": "Christmas",
+        "tier": "polished",
         "isDemoTable": false
       },
       {
@@ -45,6 +58,7 @@
         "file": "kenya.json",
         "markdown": "markdown/kenya.md",
         "holiday": "Christmas",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -53,6 +67,7 @@
         "file": "nigeria.json",
         "markdown": "markdown/nigeria.md",
         "holiday": "Christmas",
+        "tier": "demo",
         "isDemoTable": true
       },
       {
@@ -61,6 +76,7 @@
         "file": "south-africa.json",
         "markdown": "markdown/south-africa.md",
         "holiday": "Christmas",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -69,6 +85,7 @@
         "file": "sudan.json",
         "markdown": "markdown/sudan.md",
         "holiday": "Eid al-Fitr",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -77,6 +94,7 @@
         "file": "tanzania.json",
         "markdown": "markdown/tanzania.md",
         "holiday": "Eid al-Fitr",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -85,6 +103,7 @@
         "file": "uganda.json",
         "markdown": "markdown/uganda.md",
         "holiday": "Christmas",
+        "tier": "light",
         "isDemoTable": false
       }
     ],
@@ -95,6 +114,7 @@
         "file": "bangladesh.json",
         "markdown": "markdown/bangladesh.md",
         "holiday": "Eid al-Fitr",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -103,6 +123,7 @@
         "file": "china.json",
         "markdown": "markdown/china.md",
         "holiday": "Lunar New Year reunion dinner",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -111,6 +132,7 @@
         "file": "india.json",
         "markdown": "markdown/india.md",
         "holiday": "Diwali",
+        "tier": "polished",
         "isDemoTable": false
       },
       {
@@ -119,6 +141,7 @@
         "file": "indonesia.json",
         "markdown": "markdown/indonesia.md",
         "holiday": "Lebaran",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -127,6 +150,7 @@
         "file": "iran.json",
         "markdown": "markdown/iran.md",
         "holiday": "Nowruz",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -135,6 +159,7 @@
         "file": "japan.json",
         "markdown": "markdown/japan.md",
         "holiday": "New Year",
+        "tier": "polished",
         "isDemoTable": false
       },
       {
@@ -143,6 +168,7 @@
         "file": "pakistan.json",
         "markdown": "markdown/pakistan.md",
         "holiday": "Eid al-Fitr",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -151,6 +177,7 @@
         "file": "philippines.json",
         "markdown": "markdown/philippines.md",
         "holiday": "Christmas Eve",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -159,6 +186,7 @@
         "file": "turkey.json",
         "markdown": "markdown/turkey.md",
         "holiday": "Ramazan Bayramı",
+        "tier": "light",
         "isDemoTable": false
       },
       {
@@ -167,12 +195,377 @@
         "file": "vietnam.json",
         "markdown": "markdown/vietnam.md",
         "holiday": "Tết",
+        "tier": "light",
         "isDemoTable": false
       }
     ],
-    "Europe": [],
-    "North America": [],
-    "South America": [],
-    "Oceania": []
+    "Europe": [
+      {
+        "name": "France",
+        "slug": "france",
+        "file": "france.json",
+        "markdown": "markdown/france.md",
+        "holiday": "Christmas Eve supper",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Germany",
+        "slug": "germany",
+        "file": "germany.json",
+        "markdown": "markdown/germany.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Italy",
+        "slug": "italy",
+        "file": "italy.json",
+        "markdown": "markdown/italy.md",
+        "holiday": "Christmas lunch",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Netherlands",
+        "slug": "netherlands",
+        "file": "netherlands.json",
+        "markdown": "markdown/netherlands.md",
+        "holiday": "Christmas gourmetten",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Poland",
+        "slug": "poland",
+        "file": "poland.json",
+        "markdown": "markdown/poland.md",
+        "holiday": "Christmas Eve supper",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Romania",
+        "slug": "romania",
+        "file": "romania.json",
+        "markdown": "markdown/romania.md",
+        "holiday": "Christmas dinner",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Russia",
+        "slug": "russia",
+        "file": "russia.json",
+        "markdown": "markdown/russia.md",
+        "holiday": "New Year",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Spain",
+        "slug": "spain",
+        "file": "spain.json",
+        "markdown": "markdown/spain.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Ukraine",
+        "slug": "ukraine",
+        "file": "ukraine.json",
+        "markdown": "markdown/ukraine.md",
+        "holiday": "Christmas Eve supper",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "United Kingdom",
+        "slug": "united-kingdom",
+        "file": "united-kingdom.json",
+        "markdown": "markdown/united-kingdom.md",
+        "holiday": "Christmas dinner",
+        "tier": "light",
+        "isDemoTable": false
+      }
+    ],
+    "North America": [
+      {
+        "name": "Canada",
+        "slug": "canada",
+        "file": "canada.json",
+        "markdown": "markdown/canada.md",
+        "holiday": "Christmas dinner",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Cuba",
+        "slug": "cuba",
+        "file": "cuba.json",
+        "markdown": "markdown/cuba.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Dominican Republic",
+        "slug": "dominican-republic",
+        "file": "dominican-republic.json",
+        "markdown": "markdown/dominican-republic.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "El Salvador",
+        "slug": "el-salvador",
+        "file": "el-salvador.json",
+        "markdown": "markdown/el-salvador.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Guatemala",
+        "slug": "guatemala",
+        "file": "guatemala.json",
+        "markdown": "markdown/guatemala.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Haiti",
+        "slug": "haiti",
+        "file": "haiti.json",
+        "markdown": "markdown/haiti.md",
+        "holiday": "Independence soup",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Honduras",
+        "slug": "honduras",
+        "file": "honduras.json",
+        "markdown": "markdown/honduras.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Mexico",
+        "slug": "mexico",
+        "file": "mexico.json",
+        "markdown": "markdown/mexico.md",
+        "holiday": "Christmas Eve",
+        "tier": "polished",
+        "isDemoTable": false
+      },
+      {
+        "name": "Nicaragua",
+        "slug": "nicaragua",
+        "file": "nicaragua.json",
+        "markdown": "markdown/nicaragua.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "United States",
+        "slug": "united-states",
+        "file": "united-states.json",
+        "markdown": "markdown/united-states.md",
+        "holiday": "Thanksgiving dinner",
+        "tier": "light",
+        "isDemoTable": false
+      }
+    ],
+    "South America": [
+      {
+        "name": "Argentina",
+        "slug": "argentina",
+        "file": "argentina.json",
+        "markdown": "markdown/argentina.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Bolivia",
+        "slug": "bolivia",
+        "file": "bolivia.json",
+        "markdown": "markdown/bolivia.md",
+        "holiday": "Christmas picana",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Brazil",
+        "slug": "brazil",
+        "file": "brazil.json",
+        "markdown": "markdown/brazil.md",
+        "holiday": "Christmas supper",
+        "tier": "polished",
+        "isDemoTable": false
+      },
+      {
+        "name": "Chile",
+        "slug": "chile",
+        "file": "chile.json",
+        "markdown": "markdown/chile.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Colombia",
+        "slug": "colombia",
+        "file": "colombia.json",
+        "markdown": "markdown/colombia.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Ecuador",
+        "slug": "ecuador",
+        "file": "ecuador.json",
+        "markdown": "markdown/ecuador.md",
+        "holiday": "Holy Week fanesca",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Paraguay",
+        "slug": "paraguay",
+        "file": "paraguay.json",
+        "markdown": "markdown/paraguay.md",
+        "holiday": "Christmas asado",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Peru",
+        "slug": "peru",
+        "file": "peru.json",
+        "markdown": "markdown/peru.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Uruguay",
+        "slug": "uruguay",
+        "file": "uruguay.json",
+        "markdown": "markdown/uruguay.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Venezuela",
+        "slug": "venezuela",
+        "file": "venezuela.json",
+        "markdown": "markdown/venezuela.md",
+        "holiday": "Christmas Eve",
+        "tier": "light",
+        "isDemoTable": false
+      }
+    ],
+    "Oceania": [
+      {
+        "name": "Australia",
+        "slug": "australia",
+        "file": "australia.json",
+        "markdown": "markdown/australia.md",
+        "holiday": "Christmas lunch",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Fiji",
+        "slug": "fiji",
+        "file": "fiji.json",
+        "markdown": "markdown/fiji.md",
+        "holiday": "A Christmas lovo",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Kiribati",
+        "slug": "kiribati",
+        "file": "kiribati.json",
+        "markdown": "markdown/kiribati.md",
+        "holiday": "Christmas feast",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Micronesia",
+        "slug": "micronesia",
+        "file": "micronesia.json",
+        "markdown": "markdown/micronesia.md",
+        "holiday": "A family feast",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "New Zealand",
+        "slug": "new-zealand",
+        "file": "new-zealand.json",
+        "markdown": "markdown/new-zealand.md",
+        "holiday": "Christmas lunch",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Papua New Guinea",
+        "slug": "papua-new-guinea",
+        "file": "papua-new-guinea.json",
+        "markdown": "markdown/papua-new-guinea.md",
+        "holiday": "A family mumu",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Samoa",
+        "slug": "samoa",
+        "file": "samoa.json",
+        "markdown": "markdown/samoa.md",
+        "holiday": "A Christmas umu",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Solomon Islands",
+        "slug": "solomon-islands",
+        "file": "solomon-islands.json",
+        "markdown": "markdown/solomon-islands.md",
+        "holiday": "Christmas feast",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Tonga",
+        "slug": "tonga",
+        "file": "tonga.json",
+        "markdown": "markdown/tonga.md",
+        "holiday": "A Christmas feast",
+        "tier": "light",
+        "isDemoTable": false
+      },
+      {
+        "name": "Vanuatu",
+        "slug": "vanuatu",
+        "file": "vanuatu.json",
+        "markdown": "markdown/vanuatu.md",
+        "holiday": "A family laplap",
+        "tier": "light",
+        "isDemoTable": false
+      }
+    ]
   }
 }
