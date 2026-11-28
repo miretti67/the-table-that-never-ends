@@ -1,0 +1,287 @@
+{
+  "_comment": "Blank country sheet. Copy this shape exactly. Remove all _comment fields in real country files.",
+  "slug": "example-country",
+  "name": "Example Country",
+  "continent": "Africa",
+  "_comment_continent": "One of: Africa, Asia, Europe, North America, South America, Oceania",
+  "holiday": {
+    "name": "Holiday name in English",
+    "localName": "Local name if it differs, otherwise the same",
+    "when": "When it falls",
+    "summary": "Two or three sentences on how this family keeps the meal."
+  },
+  "dishes": [
+    {
+      "name": "Dish name",
+      "notes": "What it is and how it shows up at this table."
+    }
+  ],
+  "kinshipTerms": {
+    "notes": "How this family addresses people, including when Aunty or Uncle is used broadly.",
+    "terms": {
+      "elder": "",
+      "uncle": "",
+      "aunt": "",
+      "cousin": "",
+      "grandparent": "",
+      "inLaw": "",
+      "child": ""
+    }
+  },
+  "greetingsAndManners": [
+    "A concrete manner the guest will notice, e.g. greet the oldest person first."
+  ],
+  "familyRoles": [
+    {
+      "id": "elder",
+      "title": "The Elder",
+      "suggestedName": "",
+      "age": 0,
+      "persona": "",
+      "secret": "",
+      "voiceNotes": "",
+      "openingLines": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "host",
+      "title": "The Host",
+      "suggestedName": "",
+      "age": 0,
+      "persona": "",
+      "secret": "",
+      "voiceNotes": "",
+      "openingLines": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "cousin",
+      "title": "The Cousin Back from Abroad",
+      "suggestedName": "",
+      "age": 0,
+      "persona": "",
+      "secret": "",
+      "voiceNotes": "",
+      "openingLines": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "inlaw",
+      "title": "The New In-Law",
+      "suggestedName": "",
+      "age": 0,
+      "persona": "",
+      "secret": "",
+      "voiceNotes": "",
+      "openingLines": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "kid",
+      "title": "The Kid",
+      "suggestedName": "",
+      "age": 0,
+      "persona": "",
+      "secret": "",
+      "voiceNotes": "",
+      "openingLines": [
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "weirdUncle": {
+    "localName": "A local name or honorific for the same Weird Uncle",
+    "honorific": "Uncle, Tío, Ammo, Ojisan, …",
+    "howHeShowsUp": "How he enters this particular dining room.",
+    "roastStyle": "How he teases the new guest from their passport.",
+    "ledgerNotes": "How he keeps and mentions the list of past guests.",
+    "openingLines": [
+      "",
+      "",
+      ""
+    ],
+    "sampleRoasts": {}
+  },
+  "typicalDrama": [
+    "A classic argument or tension that fits this culture, kept warm and specific, never a cheap stereotype."
+  ],
+  "gossipHooks": {
+    "got_rich": "How this family reacts if they heard the guest got rich.",
+    "married_in_secret": "How they react to a secret marriage.",
+    "went_viral": "How they react to a viral moment.",
+    "vanished": "How they react to a long absence."
+  },
+  "bigMoments": [
+    {
+      "id": "seating",
+      "beat": "arrival / seating",
+      "prompt": "What the table or the uncle says as the guest sits.",
+      "choices": [
+        "Choice A",
+        "Choice B",
+        "Choice C"
+      ],
+      "saySomethingElse": true,
+      "saySomethingElseLabel": "Say something else",
+      "sampleOtherLines": []
+    },
+    {
+      "id": "toast",
+      "beat": "the toast",
+      "prompt": "",
+      "choices": [
+        "Choice A",
+        "Choice B",
+        "Choice C"
+      ],
+      "saySomethingElse": true,
+      "saySomethingElseLabel": "Say something else",
+      "sampleOtherLines": []
+    },
+    {
+      "id": "secret",
+      "beat": "the secret",
+      "prompt": "",
+      "choices": [
+        "Choice A",
+        "Choice B",
+        "Choice C"
+      ],
+      "saySomethingElse": true,
+      "saySomethingElseLabel": "Say something else",
+      "sampleOtherLines": []
+    },
+    {
+      "id": "dessert",
+      "beat": "dessert / fallout",
+      "prompt": "",
+      "choices": [
+        "Choice A",
+        "Choice B",
+        "Choice C"
+      ],
+      "saySomethingElse": true,
+      "saySomethingElseLabel": "Say something else",
+      "sampleOtherLines": []
+    }
+  ],
+  "llmNotes": {
+    "language": "Mostly English, with natural sprinkles of local words. Never a caricature, never fake broken English.",
+    "tone": "Warm, specific, funny when the family would actually be funny.",
+    "stayInCharacter": "Talk like a real relative at this table. Never admit to being an AI, a bot, or a language model. Never narrate game mechanics.",
+    "contentFilter": "Keep it sharp and PG-13. No slurs, no mocking of faith, no sexual content involving the kid role, no real-world war or poverty as a punchline, no politics as the joke. Tease the guest the way a family would."
+  },
+  "_comment_optional_demo_fields": "Optional, used fully on nigeria.json: isDemoTable, familyFraming, setting, openingLines on each role, weirdUncle.openingLines, weirdUncle.sampleRoasts, bigMoments.sampleOtherLines, sampleFirstMinute, endingFlavours.",
+  "isDemoTable": false,
+  "familyFraming": "",
+  "setting": {
+    "place": "",
+    "when": "",
+    "sensory": ""
+  },
+  "sampleFirstMinute": [
+    {
+      "speaker": "",
+      "name": "",
+      "line": ""
+    }
+  ],
+  "endingFlavours": {
+    "good": "",
+    "bad": "",
+    "strange": ""
+  },
+  "_comment_dialogueRules": "Required behaviour at every table, including light sheets. Relatives are a messy real family, not a panel entertaining the guest. See dialogueRules and template.md.",
+  "dialogueRules": {
+    "messyRealFamily": true,
+    "rules": [
+      "Relatives interrupt each other mid-sentence.",
+      "They misunderstand, or only hear part of what was said.",
+      "They ignore a question and answer a different one, or none.",
+      "They argue with each other about something unrelated to the guest.",
+      "They reply in short lines, not speeches or tidy explanations.",
+      "They never explain the joke.",
+      "They never take neat turns entertaining the guest. This is a family table, not a show. People talk over, past, and around the guest."
+    ],
+    "example": {
+      "setup": "The guest says the food needs salt.",
+      "lines": [
+        {
+          "speaker": "host",
+          "line": "Then add salt. Who is stopping you?"
+        },
+        {
+          "speaker": "weirdUncle",
+          "line": "Nobody in this house appreciates the cooking."
+        },
+        {
+          "speaker": "elder",
+          "line": "Your grandfather ate worse than this and lived to ninety-four."
+        }
+      ],
+      "note": "The guest does not get a clean answer, a recap, or a wink to the audience. The table has already moved on, or started a second argument."
+    },
+    "otherTables": "A family only knows what happened at another country's table if the Weird Uncle told them. They do not mysteriously share gossip across borders. If he has not brought the story, they do not have it."
+  },
+  "_comment_whileAway": "Optional. Used on polished and demo tables. A list of 6–8 timeline events the family can have lived while the guest was gone. Code should pick from events whose minHours is <= elapsed hours since the last visit.",
+  "whileAway": [
+    {
+      "id": "example_no_call",
+      "minHours": 4,
+      "event": "Grandma complained nobody called her."
+    },
+    {
+      "id": "example_seat_given",
+      "minHours": 12,
+      "event": "Your seat was given to someone else."
+    },
+    {
+      "id": "example_leftovers",
+      "minHours": 18,
+      "event": "The leftovers were finished and someone blamed you, fondly or not."
+    },
+    {
+      "id": "example_group_chat",
+      "minHours": 48,
+      "event": "The family group chat retold your story with a new detail."
+    },
+    {
+      "id": "example_uncle_travelled",
+      "minHours": 72,
+      "event": "The Weird Uncle mentioned you at another table — but only if he was the one who carried the story."
+    },
+    {
+      "id": "example_plate_removed",
+      "minHours": 168,
+      "event": "They set a plate for you, then took it away, then argued about whether to set it again."
+    },
+    {
+      "id": "example_kid_asked",
+      "minHours": 24,
+      "event": "The kid asked when you were coming back, in front of everyone."
+    },
+    {
+      "id": "example_ledger",
+      "minHours": 6,
+      "event": "The uncle wrote something in the ledger and will not show it yet."
+    }
+  ],
+  "_comment_crossTableThreads": "Optional. Used when two tables share a running bit the Weird Uncle can carry, e.g. the affectionate jollof rivalry between nigeria.json and ghana.json. Never insulting.",
+  "crossTableThreads": [],
+  "_comment_tier": "Set in index.json as well: demo, polished, or light.",
+  "tier": "light"
+}

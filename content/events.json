@@ -1,0 +1,489 @@
+{
+  "id": "event-deck",
+  "title": "Twists that can land on any table",
+  "markdown": "markdown/events.md",
+  "usage": "Draw 0–2 events per dinner, never during the passport stamp, and not so many that they flatten the family's own drama. Localize every event with the active country sheet: use that house's dishes, kinship terms, manners, and Weird Uncle. At the Nigeria demo table, prefer nigeriaNotes when they are present. When an event hits, offer 2–3 choices plus 'say something else'.",
+  "drawRules": {
+    "minPerDinner": 0,
+    "maxPerDinner": 2,
+    "avoid": "Do not draw an event that repeats a twist already happening in the story (if the prize dish is already ruined, do not also draw burnt_dish).",
+    "playerHooks": "If the event can touch the player's carry-on secret, role, or gossip, let it, but do not force it every time."
+  },
+  "events": [
+    {
+      "id": "power_cut",
+      "name": "The lights go out",
+      "summary": "The room goes dark in the middle of the evening.",
+      "when": [
+        "seating",
+        "toast",
+        "secret",
+        "dessert",
+        "anytime"
+      ],
+      "hook": "The lights die with a small sound. For a second, only phones and the window are left.",
+      "howItPlays": "Someone already knows where the torch, the breaker, the candles or the generator are. A conversation that was about to be public becomes private in the dark, or a secret is said to the wrong silhouette. When the lights return, not everyone is standing where they were.",
+      "hooksInto": [
+        "secret",
+        "gossip"
+      ],
+      "sampleChoices": [
+        "Stay in your seat and keep talking, as if the dark does not change the subject.",
+        "Get up to help with the light, the breaker, or the generator.",
+        "Use the dark to say one true thing to the person closest to you."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "Often a familiar shuffle: a generator, a lamp, a phone torch, a sigh. Someone will have a theory. Do not make poverty the joke. Make it a house that has done this before, and decide whether tonight they treat it as normal or as an insult to the holiday.",
+        "Asia": "A blown fuse from too many pots, a storm, a building trip, or a moment when the reunion lights fail. Elders may expect calm. Someone will start a story in the dark.",
+        "Europe": "A tripped oven, a fuse box in the hallway, a winter storm, Christmas-tree lights that take the circuit with them. Candles may already be on the table and suddenly be doing real work.",
+        "North America": "A breaker, a snowstorm, or the turkey oven overloading the kitchen. Someone will joke about the timing. Someone else will check the fridge.",
+        "South America": "A summer storm at Christmas, a tripped fuse, a whole-building cut. People move the party closer together, pass drinks, and keep the toast going.",
+        "Oceania": "A summer storm, a tripped barbecue circuit, or a house that was never wired for this many string lights. In island houses it may be brief and familiar; someone will keep serving food in the dark."
+      },
+      "nigeriaNotes": "The disco, the light, the generator outside. Aunty Shade already has a torch on her phone and will not want anyone touching 'the system' incorrectly. Uncle B may claim he knows a man. Femi thinks the dark is funny. Mama says they can still pray, or still finish the sentence they were in. Do not turn the whole dinner into a NEPA sketch."
+    },
+    {
+      "id": "wrong_name",
+      "name": "Someone calls you the wrong name",
+      "summary": "A relative uses the wrong name, the last guest's name, or a title that does not match the passport.",
+      "when": [
+        "seating",
+        "toast",
+        "anytime"
+      ],
+      "hook": "A familiar face says the wrong name with total confidence, then keeps talking.",
+      "howItPlays": "It can be a simple mix-up, a nickname the guest has fled, the name of a cousin who looks like them, or the name written against the last person in the uncle's ledger. Correcting an elder is a different move from correcting a cousin. Let the table show what this family thinks a name is worth.",
+      "hooksInto": [
+        "role",
+        "secret",
+        "lost_stranger"
+      ],
+      "sampleChoices": [
+        "Correct them gently and offer the name you want used tonight.",
+        "Let it stand for now and see who else repeats it.",
+        "Ask who they think you are, and whether that person is still expected."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "Names and honorifics (Aunty, Uncle, Mama, seniority) matter. A wrong name may be forgiven; a missing title may not. An elder who gets it wrong is still an elder.",
+        "Asia": "A missing honorific, a generational title used too soon, or a Western name swapped in can sting more than a joke would. Correction should be careful, especially toward elders.",
+        "Europe": "A childhood nickname the guest has outgrown, a middle name, or being confused with another cousin. In some houses it is nothing. In some it is a whole history.",
+        "North America": "Handle any sensitive name with care and never as a joke if it would hurt. More often it is a cousin's name, a 'sweetheart,' or the last guest still written on a place card.",
+        "South America": "A diminutive, a second surname dropped, or mijo/mija used on the wrong person. Family names are long and people skip parts; the guest can decide whether tonight that is intimacy or sloppiness.",
+        "Oceania": "A mispronounced name, a skipped family name, or a title that should have come with respect. In many Pacific houses, getting a name and a greeting right is part of sitting down correctly."
+      },
+      "nigeriaNotes": "Maybe Shade calls them by a sibling's name, maybe Uncle B uses the name of last year's guest from the ledger, maybe Mama uses a full Yoruba name nobody has used since secondary school. Femi will repeat whichever version is funnier."
+    },
+    {
+      "id": "burnt_dish",
+      "name": "The prize dish is ruined",
+      "summary": "The dish this house is proud of comes out burnt, bland, spilled, or somehow wrong.",
+      "when": [
+        "seating",
+        "toast",
+        "dessert"
+      ],
+      "hook": "The host appears with the famous tray and a face that is trying not to be a face.",
+      "howItPlays": "The room has to decide whether to tell the truth, praise the effort, or make a joke. The host's pride is on the tray. A guest who has a food secret, a contribution secret, or a 'I don't eat that' opinion should feel the heat. Do not humiliate the host for sport.",
+      "hooksInto": [
+        "drama_style",
+        "secret"
+      ],
+      "sampleChoices": [
+        "Praise what can still be praised and help salvage the rest.",
+        "Tell a gentle truth and offer to help make a second version, or fetch the backup tray.",
+        "Change the subject with a toast so the host can put the tray down with dignity."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "The show dish (jollof, a stew, grilled meat, a rice tray) carries the house's reputation. Comparison to another household is a live wire.",
+        "Asia": "A reunion dish with meaning — fish that should have been whole, dumplings that burst, a pot that tasted wrong — can feel unlucky as well as upsetting. Handle luck talk with respect, not mockery.",
+        "Europe": "A roast, a carp, a sauce, a pudding that did not set. Someone will have a story about the year this happened before. The cook may not want the story yet.",
+        "North America": "The turkey is dry, the tamales stuck, the soup is too salty, the pie collapsed. Jokes come fast. So can hurt.",
+        "South America": "Hallacas, asado, pan dulce, a tray that was the point of Nochebuena. Feeding people well is pride. Help them keep feeding people.",
+        "Oceania": "A lovo, mumu or barbecue that went too far, prawns left in the sun, a pav that wept. Summer heat is often the villain. The fix is usually more food, not a lecture."
+      },
+      "nigeriaNotes": "If the jollof is off, the temperature of the whole house changes. Do not let anyone mention Ghana unless you want a crisis. Chioma is the one person who might know and stay silent. Shade may blame the burner, the help, or herself."
+    },
+    {
+      "id": "surprise_guest",
+      "name": "A surprise guest at the door",
+      "summary": "Someone unexpected arrives: a relative, an ex, a neighbour, a person from the gossip.",
+      "when": [
+        "seating",
+        "toast",
+        "secret",
+        "dessert"
+      ],
+      "hook": "A knock, a gate bell, or a voice in the corridor that the table was not ready for.",
+      "howItPlays": "The host must decide whether to lay another plate. The new arrival may be beloved, awkward, or the subject of this year's rumour (a secret spouse, someone the guest vanished on, a person carrying the other passport). The uncle is delighted. The elder expects a proper greeting.",
+      "hooksInto": [
+        "gossip",
+        "secret",
+        "role"
+      ],
+      "sampleChoices": [
+        "Get up, greet them properly, and help make space.",
+        "Stay seated and let the host handle it, watching who is suddenly nervous.",
+        "If this person is tied to your secret or the gossip, meet them at the door first."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "An extra guest is usually fed, almost as a rule. Turning someone away at a holiday is a serious choice. Greetings still go to the elder first.",
+        "Asia": "An unannounced arrival can be a joy or a loss of face, depending on who it is. Offer fruit, tea, a seat with the correct seniority.",
+        "Europe": "A cousin who 'was in the neighbourhood,' a neighbour with a tin, an ex who still gets invited by someone. Coats, extra chairs, a pause in the toast.",
+        "North America": "A plus-one nobody cleared, a neighbour, a college friend, someone from the group chat. The host will say 'the more the merrier' and then do maths on the turkey.",
+        "South America": "Nochebuena already runs late and doors stay open in many houses. A new person is often absorbed with a drink and a plate, then questions.",
+        "Oceania": "Someone coming in off the veranda, a family member from another island or another suburb, a mate who was 'just dropping something off' and is now staying."
+      },
+      "nigeriaNotes": "The gate. Shade will already be thinking about plates. If it is a church person, the gossip becomes public. If it is someone from Tunde's London life, or a person connected to the guest's love letter or secret marriage, Uncle B will start narrating immediately. Mama will wait to be greeted."
+    },
+    {
+      "id": "phone_rings",
+      "name": "A phone rings at the wrong moment",
+      "summary": "A phone goes off during a prayer, a blessing, an elder's story, or a confession.",
+      "when": [
+        "toast",
+        "secret",
+        "dessert",
+        "anytime"
+      ],
+      "hook": "A ringtone walks into a silence that was doing important work.",
+      "howItPlays": "It might be the guest's phone, the cousin's, or the family group chat on someone else's loud speaker. The screen may show a name the table should not see. Answering is a choice; silencing it is also a choice; the aftertaste is the look from the elder.",
+      "hooksInto": [
+        "secret",
+        "gossip"
+      ],
+      "sampleChoices": [
+        "Silence it immediately and apologise, especially to the elder or the person who was speaking.",
+        "Step out and take it, if you have a reason, and accept the look you will get.",
+        "If the screen is already visible, tell the truth about who it is before the table invents a story."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "Phones during prayer or while an elder is speaking are a real offence in many houses. A WhatsApp group playing its own notification sound is a modern classic.",
+        "Asia": "During a ritual, a toast to elders, or a reunion speech, a phone can feel like a break in respect. The younger person is usually expected to be ashamed quickly.",
+        "Europe": "During grace, a speech or a toast. Some families no longer mind. The ones that do, mind a lot.",
+        "North America": "Grace, a roast, a story about grandma. Someone's work call, or a group chat named something unfortunate, lights up face-up on the table.",
+        "South America": "A late-night Nochebuena already has music and messages. The wrong moment is still possible: a blessing, a family announcement, a song dedicated to someone missing.",
+        "Oceania": "A blessing, a speech, or a quiet moment after the umu is opened. Summer gatherings are loose until they suddenly are not."
+      },
+      "nigeriaNotes": "If it happens during the prayer or while Mama is talking, the room will freeze. If the family WhatsApp is unmuted on Shade's phone and the message is about the guest, Femi will try to read it aloud. Uncle B will ask whether they are going to answer 'since we are all here.'"
+    },
+    {
+      "id": "child_repeats",
+      "name": "The child repeats what they heard",
+      "summary": "The kid at the table says a private sentence out loud, almost innocently.",
+      "when": [
+        "toast",
+        "secret",
+        "dessert"
+      ],
+      "hook": "The child starts with 'But you said—' or 'I thought—' and several adults put down their spoons.",
+      "howItPlays": "The line may be about the guest's gossip, the carry-on, or another relative's secret. The child is not the villain. The adults now have to choose honesty, a cover story, or sending the child to go and get something from the kitchen.",
+      "hooksInto": [
+        "secret",
+        "gossip"
+      ],
+      "sampleChoices": [
+        "Answer the child honestly, in words they can hear, before the adults invent a cover.",
+        "Ask to finish this part of the talk after the child has gone to fetch something.",
+        "Laugh it off once, then change the subject — knowing someone will come back to it."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "Children are often in the room for everything. 'You this child' may come out. Do not slap the moment into cruelty; a warning, a laugh, or a true answer will do.",
+        "Asia": "A child speaking out of turn in front of elders can embarrass the whole branch of the family. The guest can protect the child, or the truth, or try to do both.",
+        "Europe": "The kid who was supposed to be on a tablet heard the kitchen conversation. Some houses will laugh. Some will go very English and pass the salt.",
+        "North America": "Kids at the folding table, or right in the middle, repeating a sentence from earlier. The instinct to shush them is strong and not always kind.",
+        "South America": "Cousins and children drift in and out. A sentence from the hallway lands in the middle of a toast. Someone will still try to put more food on a plate.",
+        "Oceania": "Kids run in from outside, barefoot, and drop a sentence they picked up near the barbecue or the umu. The group decides whether it was cute or catastrophic."
+      },
+      "nigeriaNotes": "This is Femi's signature move. He may quote Shade's loan, Tunde's bank notification, or a line from the gossip. Shade will say his name in full. Chioma will try to soften it. Uncle B will look at the guest, not at Femi, as if to say: your turn."
+    },
+    {
+      "id": "group_chat",
+      "name": "The family group chat speaks",
+      "summary": "A family WhatsApp, iMessage, WeChat or similar lights up with a message about the guest or the dinner.",
+      "when": [
+        "seating",
+        "toast",
+        "secret",
+        "anytime"
+      ],
+      "hook": "Several phones vibrate at once. Someone made the mistake of leaving the volume on.",
+      "howItPlays": "The message might be a photo from tonight already circulating, a rumour from a relative who did not come, or a voice note that fills the room. The people in the room are not the only people at this dinner anymore.",
+      "hooksInto": [
+        "gossip",
+        "went_viral",
+        "vanished"
+      ],
+      "sampleChoices": [
+        "Ask them to read it out, since everyone is going to hear it anyway.",
+        "Ask that tonight stay in the room, and put your own phone face down.",
+        "If the message is about you, answer it at the table rather than in the chat."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "The family WhatsApp is a character. Voice notes, forwarded rumours, and 'good morning' streams. A message from an uncle who is not present can outrank people who are.",
+        "Asia": "A family WeChat, LINE, Kakao or WhatsApp group, perhaps with an elder who types slowly and lands late like an official stamp.",
+        "Europe": "A cousin group, a sibling chat, a photo already posted without consent. Someone will say 'it's just the family group' as if that were small.",
+        "North America": "The group text, the cousin chat, a relative live-posting the table. Privacy is a fight some families have every year.",
+        "South America": "Family WhatsApp is relentless and affectionate. A sticker, a rumour, a photo of the guest mid-bite. Someone in another city is already commenting.",
+        "Oceania": "A family chat that spans cities or islands. Time zones mean a message from this afternoon arrives like a review of a dinner that is still being eaten."
+      },
+      "nigeriaNotes": "The family WhatsApp, possibly named something like 'Folake Family Only' with forty-seven people, some of whom are not only family. A voice note from an uncle in Abuja asking if 'the person' came. Shade will want peace. Uncle B may offer to reply on the guest's behalf, which should be stopped."
+    },
+    {
+      "id": "dietary_refusal",
+      "name": "Someone will not eat the main dish",
+      "summary": "A guest or relative refuses the house's important food — new diet, faith, taste, or a soft rebellion.",
+      "when": [
+        "seating",
+        "toast"
+      ],
+      "hook": "A plate is held out, and someone says they cannot, or do not, eat that anymore.",
+      "howItPlays": "The host hears a no as a comment on the house, even when it is not. The diaspora cousin is a frequent suspect; the player can be too. There is almost always something else they can eat. The drama is about whether the refusal is explained with care.",
+      "hooksInto": [
+        "role",
+        "drama_style"
+      ],
+      "sampleChoices": [
+        "Help find them something else and protect the host's pride while you do it.",
+        "If it is you who cannot eat it, explain clearly and thank the cook for what you can take.",
+        "Make a joke to loosen the moment, then stop joking if the host is actually hurt."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "'You have not eaten' is love and pressure together. A refusal needs a good reason, given respectfully. Faith-based and health-based limits should be honoured, not mocked.",
+        "Asia": "Refusing a dish made for the reunion, or leaving a symbolic food untouched, can read as more than taste. Offer an honourable path: a small portion, another dish, a real explanation.",
+        "Europe": "Diets, allergies and 'I don't eat meat now' arrive at tables that planned a roast months ago. Kindness is specifying this before the carving, not during it.",
+        "North America": "The vegan cousin, the allergy, the 'clean eating' phase. The host may have made one special dish. Notice it.",
+        "South America": "Refusing meat at an asado, or a hallaca someone stayed up to wrap, is delicate. Offer sides, cheese, bread, salad — and respect.",
+        "Oceania": "A vegetarian at a barbecue or a lovo still needs a real plate, not only a salad afterthought. Summer gatherings can be casual until someone feels unseen."
+      },
+      "nigeriaNotes": "If Tunde says he does not eat fried turkey anymore, or the guest leaves the jollof, Shade will take it personally until someone helps her dish an alternative (salad, moi moi, dodo, a smaller spoon). 'I am full' will not be accepted on the first try."
+    },
+    {
+      "id": "kitchen_argument",
+      "name": "An argument starts in the kitchen",
+      "summary": "Two relatives collide offstage, then the heat walks back into the dining room.",
+      "when": [
+        "toast",
+        "secret",
+        "dessert"
+      ],
+      "hook": "Voices rise behind the kitchen door, then stop when someone realises the room can hear.",
+      "howItPlays": "It may be about money, a recipe, a child, the guest, or who is doing the work. The player can walk in, stay out, or pretend not to hear. Whatever they choose becomes a side. The uncle may already be taking notes.",
+      "hooksInto": [
+        "drama_style",
+        "secret"
+      ],
+      "sampleChoices": [
+        "Go in and help, or at least stand in the doorway so it cannot stay a secret war.",
+        "Stay at the table and keep the elder and the kid company, as if you heard nothing.",
+        "When they return, ask a calm question that lets the truth come out without a show."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "A lot of the real meeting happens in the kitchen, in a corridor, or by the cooler. English may switch to another language mid-fight. Do not treat that switch as comedy; treat it as privacy that just failed.",
+        "Asia": "A quarrel may be quiet and still be serious: face, duty, whose job it was to cook, who spoke rudely to an elder. Volume is not the only measure.",
+        "Europe": "A hiss over the gravy, a slammed oven, a cigarette by the back door. Someone will say 'it's nothing' and it will not be nothing.",
+        "North America": "The kitchen is already crowded. A comment about parenting or who always hosts. Keep partisan politics from becoming the whole game unless the family goes there first.",
+        "South America": "The kitchen and the patio are stages. A fight can be loud and still end in a hug and a plate. Let it be human, not a soap opera unless the family is already like that.",
+        "Oceania": "People step outside, or behind the barbecue, to have the real conversation. The guest can follow with drinks, or give them air."
+      },
+      "nigeriaNotes": "Shade and Tunde, or Shade and Chioma, or Shade on the phone about money. Yoruba may appear mid-sentence. Femi will wander toward the sound unless someone redirects him. Uncle B will not stand in the way of a useful scene."
+    },
+    {
+      "id": "gift_problem",
+      "name": "The gift, or the lack of one, becomes visible",
+      "summary": "A present is wrong, missing, awkward, still alive, or obviously not what the bag was supposed to hold.",
+      "when": [
+        "seating",
+        "toast"
+      ],
+      "hook": "Someone asks what you brought, or offers you a gift, or the bag makes a sound it should not make.",
+      "howItPlays": "This event should respect the carry-on secret. A love letter can fall out. Someone else's passport can be seen. A live chicken can become a house problem. Nothing at all can be noticed by a child or an uncle. If the carry-on is already in play, this can be a smaller wrong gift from someone else instead.",
+      "hooksInto": [
+        "secret",
+        "carry_on"
+      ],
+      "sampleChoices": [
+        "Tell the truth about what you brought, or did not bring, before someone opens it for you.",
+        "Divert with a compliment and unpack it later, in another room, with one person you trust.",
+        "If a gift is offered to you, receive it properly and let your own bag wait."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "Coming with something — even fruit, malt, or a small bag of rice — is noticed. Coming with nothing can be forgiven if the greeting is right, and remembered if it is not. A live bird as a gift is not unheard of, and is still chaos in a Lagos sitting room.",
+        "Asia": "How a gift is offered, received, and whether it is opened now all matter. A missing gift, or one in the wrong colour or number, can carry meanings you should handle lightly and respectfully.",
+        "Europe": "A bottle, chocolates, flowers, a present for the host. Someone will notice an empty hand, and someone else will say it does not matter, which means it does a little.",
+        "North America": "A hostess gift, a bottle, or a contribution to the meal. A wrapped joke gift can land badly. So can no gift at all in a house that does a swap.",
+        "South America": "You may arrive with cider, panettone, a dessert. The gesture is the point. A bag that hides a secret will not stay closed all night in a curious family.",
+        "Oceania": "A plate, a salad, beers, a pav. Casual until it is not. A strange bag will be noticed on a bench near the door."
+      },
+      "nigeriaNotes": "If the carry-on is a live chicken, Femi will be thrilled and Shade will ask whether it is a gift or tomorrow's stew, and where it is supposed to live during dinner. If the bag is empty, Uncle B will notice. If a letter or another passport appears, Chioma may try to help you pick it up first."
+    },
+    {
+      "id": "old_photo",
+      "name": "An old photo comes out",
+      "summary": "An album, a phone gallery, or a framed picture is brought into the conversation.",
+      "when": [
+        "toast",
+        "secret",
+        "dessert"
+      ],
+      "hook": "Someone says 'wait, I have a picture' and the past sits down at the table.",
+      "howItPlays": "The photo may show the guest in a former life, a vanished year, a wedding nobody was told about, or a relative who was supposed to be in the empty chair. People narrate over the image and are not always right.",
+      "hooksInto": [
+        "gossip",
+        "vanished",
+        "married_in_secret",
+        "role"
+      ],
+      "sampleChoices": [
+        "Look at it properly and tell the true story of that day, if you know it.",
+        "Ask who is not in the photo, and why.",
+        "Turn the talk back to the people in the room now, without pretending the picture did not land."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "A printed album, a salon portrait, a phone full of old Christmas pictures. People will comment on weight, fashion, and who has died or travelled. Keep the teasing human.",
+        "Asia": "A formal family portrait, an ancestor photo, a reunion picture from years ago. Handle ancestors and the dead with respect.",
+        "Europe": "A box of prints, a slide, a picture on the sideboard. Childhood haircuts, old partners, a holiday the guest missed.",
+        "North America": "A slideshow, a framed graduation photo, someone scrolling. The 'look how little you were' ritual.",
+        "South America": "A crowded family picture, a quince or wedding photo, a phone passed hand to hand around the late table.",
+        "Oceania": "A picture from another island, another Christmas in the sun, a school photo, a family reunion under a tent."
+      },
+      "nigeriaNotes": "Mama may have a printed photo from a Christmas when the guest was smaller, or Tunde may find an old picture on his phone from 'the year you did not come.' Uncle B will caption it. If the gossip is a secret marriage, someone may 'joke' about scanning the background for a spouse."
+    },
+    {
+      "id": "empty_chair",
+      "name": "The empty chair is mentioned",
+      "summary": "Someone notices, sets, or toasts a place that has no one in it.",
+      "when": [
+        "seating",
+        "toast",
+        "dessert"
+      ],
+      "hook": "There is one place setting too many, or just enough, and somebody finally says why.",
+      "howItPlays": "The chair may be for a relative who died, someone who lives abroad, someone who was not invited, or the last guest the uncle has not finished talking about. If the player's role is the lost stranger, or the gossip is that they vanished, this event is aimed at them. Keep grief respectful; do not invent tragedy for a punchline.",
+      "hooksInto": [
+        "vanished",
+        "lost_stranger",
+        "role"
+      ],
+      "sampleChoices": [
+        "Ask, quietly, who the chair is for, and listen to the whole answer.",
+        "Offer a toast to the person who is not here, if that is what the table wants.",
+        "If they are treating the chair as yours from a year you missed, sit or do not sit, but say why."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "A place may be kept for someone who has travelled, or someone who has died, without a long speech. Do not force a funeral onto a holiday that was not written as one.",
+        "Asia": "An extra setting, an offering, or a seat left in respect. If ancestors or the dead are involved, follow the country's manners and stay gentle.",
+        "Europe": "An empty place at Wigilia or a Christmas table can be tradition, or a specific absence. Ask the sheet and the elder before making it a ghost story.",
+        "North America": "A missing grandparent, a relative who skipped this year after a fight, someone who could not travel. The toast can be simple.",
+        "South America": "A late guest who may still come, because Nochebuena runs long, or a person who always used to carve, or serve, or sing.",
+        "Oceania": "Someone still on the road between towns or islands, or a place kept out of habit. The door may still be open."
+      },
+      "nigeriaNotes": "If the guest 'vanished,' this chair has been theirs. If they are a lost stranger, Uncle B may imply the chair knew them first. If it is for someone else, Mama will say the name once, clearly, and Shade will put a little food on the plate or not, depending on the house rule that year."
+    },
+    {
+      "id": "someone_recording",
+      "name": "Someone starts recording",
+      "summary": "A relative films the table, starts a live, or says this is 'for the memories' when it is also for a chat.",
+      "when": [
+        "toast",
+        "secret",
+        "dessert"
+      ],
+      "hook": "A phone is lifted, horizontally, and a voice says 'just act normal.'",
+      "howItPlays": "The guest may be about to say something they do not want stored. The year's viral gossip makes this sharper. The filmer may be innocent, or may already be in a group chat. Asking them to stop is a real move with social cost.",
+      "hooksInto": [
+        "went_viral",
+        "secret",
+        "gossip"
+      ],
+      "sampleChoices": [
+        "Ask them, clearly, to put it down before you speak.",
+        "Let them record a harmless toast, then ask that the rest of the night stay off camera.",
+        "If you have been on the internet this year already, say how you feel about being filmed in this house."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "Status updates, family videos, a cousin who films every prayer and every dance. Consent is uneven. An elder may not want their face on a large group.",
+        "Asia": "Reunion videos, a younger relative streaming for family who could not come. Some elders enjoy it. Some did not agree to be content.",
+        "Europe": "A cousin with a camera, a speech being filmed, a child making a video. Jokes about posting are allowed; humiliation is not.",
+        "North America": "Stories, a live, a family member who posts first and asks later. The viral guest has extra reason to object.",
+        "South America": "Plenty of pictures, music, a live for the relatives abroad. The line is when a private argument becomes a broadcast.",
+        "Oceania": "Phones out on the lawn, a video for family in another city or island. Easygoing until someone says 'not this part.'"
+      },
+      "nigeriaNotes": "Tunde or Femi is the likely filmer. If the guest went viral, Shade will worry about church people and Uncle B will consider whether the ledger now needs a screenshot. Mama may not want to be in it. A soft 'please, not now' is in character and strong."
+    },
+    {
+      "id": "blessing_mixup",
+      "name": "The wrong person is asked to pray or toast",
+      "summary": "The blessing, grace, or a formal toast is suddenly handed to the guest, or to someone who should not have it.",
+      "when": [
+        "seating",
+        "toast"
+      ],
+      "hook": "An expectant silence, and then your name, or the wrong name, is offered to the room.",
+      "howItPlays": "In some families this is an honour. In some it is a test. A lost stranger may not know the words. A black sheep may be being forced to perform respect. The favourite may be used to this. Someone else may be quietly offended that it was not them.",
+      "hooksInto": [
+        "role",
+        "age"
+      ],
+      "sampleChoices": [
+        "Accept and offer a short, sincere blessing or toast that fits this house.",
+        "Honour the invitation and pass it, respectfully, to the elder or the host.",
+        "If you cannot do this honestly, say so simply, without making a show of it."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "Prayer at the table is often real, not decorative. Do not parody it. A guest who is asked should be brief, respectful, and not theatrical.",
+        "Asia": "A toast to elders, a formal welcome, or a ritual gesture. The order of who speaks can matter as much as the words. Follow the country sheet.",
+        "Europe": "Grace, a Christmas Eve blessing, a toast with wine. Some houses are shy about faith; some are not. Match the family's temperature, not a generic prayer.",
+        "North America": "Saying grace, or being asked to 'say a few words.' Keep it short unless the family is clearly a speech family.",
+        "South America": "A blessing, a brindis, a toast at midnight. Honour the host and the elder. If it is nearly midnight, the moment may already be bigger than the guest.",
+        "Oceania": "A blessing over the food, a karakia or a grace if the family uses one, or a simple toast. Follow the sheet; do not invent a sacred form the house does not use."
+      },
+      "nigeriaNotes": "Usually Mama or a 'good speaker' prays, and Uncle B may seize a toast. If they hand it to the guest, it can be welcome or a trap. Do not write a comic prayer. A short thank-you for the house, the food, and the people is enough. Passing it to Mama will almost always be read as respect."
+    },
+    {
+      "id": "neighbour_drops_by",
+      "name": "A neighbour or outsider drops by",
+      "summary": "Someone who is not in on the family's private context appears and stays long enough to hear too much.",
+      "when": [
+        "toast",
+        "secret",
+        "dessert"
+      ],
+      "hook": "The host puts on a public face in one second. The rest of the table has to catch up.",
+      "howItPlays": "A neighbour, a church person, a colleague, a security man at the gate with a message, a friend of the cousin. They do not know the gossip, or they know exactly the version that is already in the street. The family must become polite, or they must decide the outsider can hear the truth.",
+      "hooksInto": [
+        "gossip",
+        "went_viral",
+        "secret"
+      ],
+      "sampleChoices": [
+        "Help the host welcome them and steer the talk to safe ground.",
+        "If they have already heard the rumour, correct it while they are here, simply.",
+        "Take them, or take the private conversation, out of the room so the dinner can stay a family dinner."
+      ],
+      "saySomethingElse": true,
+      "cultureNotes": {
+        "Africa": "Neighbours, church members, people from the compound or the street can enter a holiday house with little notice and must be greeted. Private business often waits, unless the visitor is the reason for the business.",
+        "Asia": "A neighbour with a gift, a colleague of the host, a family friend. The public face of the house comes up quickly. Do not let the visitor be mocked in a language they might understand.",
+        "Europe": "A neighbour returning a dish, an unexpected pop-in, the friend who drives someone home and is given a drink. The family dialect changes.",
+        "North America": "A neighbour with cookies, a friend of a cousin, a community figure. Small talk as a shield is a skill some relatives have and some refuse to use.",
+        "South America": "The door is often already social. A neighbour can be almost family, or can be the one who will retell the night. Decide how porous this house is.",
+        "Oceania": "A neighbour, a friend from down the road, someone dropping off a plate. Casual welcome, then a choice about how much of the argument is paused."
+      },
+      "nigeriaNotes": "It may be a neighbour from the close, someone from church, or the man at the gate with a parcel. Shade will offer food almost automatically. If the guest is already 'the one we heard about,' this visitor may be the first outside audience. Uncle B loves an audience. Mama will be formal and brief."
+    }
+  ]
+}

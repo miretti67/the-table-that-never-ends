@@ -1,0 +1,13 @@
+{
+  "name": "the-table-that-never-ends",
+  "version": "0.1.0",
+  "description": "A weird-uncle agent on a Fly.io Sprite: clear immigration, get stamped into a stranger's family holiday dinner, and the family remembers you forever.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "sync-content": "sh scripts/sync-content.sh",
+    "shots": "node scripts/shots.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

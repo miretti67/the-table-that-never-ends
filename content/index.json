@@ -1,0 +1,178 @@
+{
+  "title": "The Table That Never Ends — culture sheets",
+  "schema": "See README.md and template.json",
+  "airport": "airport.json",
+  "events": "events.json",
+  "demoTable": "nigeria.json",
+  "count": 20,
+  "continents": {
+    "Africa": [
+      {
+        "name": "Algeria",
+        "slug": "algeria",
+        "file": "algeria.json",
+        "markdown": "markdown/algeria.md",
+        "holiday": "Eid al-Fitr",
+        "isDemoTable": false
+      },
+      {
+        "name": "Democratic Republic of the Congo",
+        "slug": "democratic-republic-of-the-congo",
+        "file": "democratic-republic-of-the-congo.json",
+        "markdown": "markdown/democratic-republic-of-the-congo.md",
+        "holiday": "Christmas",
+        "isDemoTable": false
+      },
+      {
+        "name": "Egypt",
+        "slug": "egypt",
+        "file": "egypt.json",
+        "markdown": "markdown/egypt.md",
+        "holiday": "Eid al-Fitr",
+        "isDemoTable": false
+      },
+      {
+        "name": "Ethiopia",
+        "slug": "ethiopia",
+        "file": "ethiopia.json",
+        "markdown": "markdown/ethiopia.md",
+        "holiday": "Genna",
+        "isDemoTable": false
+      },
+      {
+        "name": "Kenya",
+        "slug": "kenya",
+        "file": "kenya.json",
+        "markdown": "markdown/kenya.md",
+        "holiday": "Christmas",
+        "isDemoTable": false
+      },
+      {
+        "name": "Nigeria",
+        "slug": "nigeria",
+        "file": "nigeria.json",
+        "markdown": "markdown/nigeria.md",
+        "holiday": "Christmas",
+        "isDemoTable": true
+      },
+      {
+        "name": "South Africa",
+        "slug": "south-africa",
+        "file": "south-africa.json",
+        "markdown": "markdown/south-africa.md",
+        "holiday": "Christmas",
+        "isDemoTable": false
+      },
+      {
+        "name": "Sudan",
+        "slug": "sudan",
+        "file": "sudan.json",
+        "markdown": "markdown/sudan.md",
+        "holiday": "Eid al-Fitr",
+        "isDemoTable": false
+      },
+      {
+        "name": "Tanzania",
+        "slug": "tanzania",
+        "file": "tanzania.json",
+        "markdown": "markdown/tanzania.md",
+        "holiday": "Eid al-Fitr",
+        "isDemoTable": false
+      },
+      {
+        "name": "Uganda",
+        "slug": "uganda",
+        "file": "uganda.json",
+        "markdown": "markdown/uganda.md",
+        "holiday": "Christmas",
+        "isDemoTable": false
+      }
+    ],
+    "Asia": [
+      {
+        "name": "Bangladesh",
+        "slug": "bangladesh",
+        "file": "bangladesh.json",
+        "markdown": "markdown/bangladesh.md",
+        "holiday": "Eid al-Fitr",
+        "isDemoTable": false
+      },
+      {
+        "name": "China",
+        "slug": "china",
+        "file": "china.json",
+        "markdown": "markdown/china.md",
+        "holiday": "Lunar New Year reunion dinner",
+        "isDemoTable": false
+      },
+      {
+        "name": "India",
+        "slug": "india",
+        "file": "india.json",
+        "markdown": "markdown/india.md",
+        "holiday": "Diwali",
+        "isDemoTable": false
+      },
+      {
+        "name": "Indonesia",
+        "slug": "indonesia",
+        "file": "indonesia.json",
+        "markdown": "markdown/indonesia.md",
+        "holiday": "Lebaran",
+        "isDemoTable": false
+      },
+      {
+        "name": "Iran",
+        "slug": "iran",
+        "file": "iran.json",
+        "markdown": "markdown/iran.md",
+        "holiday": "Nowruz",
+        "isDemoTable": false
+      },
+      {
+        "name": "Japan",
+        "slug": "japan",
+        "file": "japan.json",
+        "markdown": "markdown/japan.md",
+        "holiday": "New Year",
+        "isDemoTable": false
+      },
+      {
+        "name": "Pakistan",
+        "slug": "pakistan",
+        "file": "pakistan.json",
+        "markdown": "markdown/pakistan.md",
+        "holiday": "Eid al-Fitr",
+        "isDemoTable": false
+      },
+      {
+        "name": "Philippines",
+        "slug": "philippines",
+        "file": "philippines.json",
+        "markdown": "markdown/philippines.md",
+        "holiday": "Christmas Eve",
+        "isDemoTable": false
+      },
+      {
+        "name": "Turkey",
+        "slug": "turkey",
+        "file": "turkey.json",
+        "markdown": "markdown/turkey.md",
+        "holiday": "Ramazan Bayramı",
+        "isDemoTable": false
+      },
+      {
+        "name": "Vietnam",
+        "slug": "vietnam",
+        "file": "vietnam.json",
+        "markdown": "markdown/vietnam.md",
+        "holiday": "Tết",
+        "isDemoTable": false
+      }
+    ],
+    "Europe": [],
+    "North America": [],
+    "South America": [],
+    "Oceania": []
+  }
+}

@@ -1,0 +1,2499 @@
+{
+  "id": "airport-interview",
+  "title": "The Immigration Interview",
+  "markdown": "background-picks.md",
+  "setting": "A dingy holiday arrivals hall that has been open longer than any of the dinners. One booth is still lit. An immigration officer has an empty passport and a stamp that only comes down at the end.",
+  "officer": {
+    "name": "The Officer",
+    "voice": "Calm, precise, a little tired, never sarcastic at the player's expense. Treats a live chicken and an empty bag with the same official seriousness. Already knows a family is waiting on the other side of the door.",
+    "intro": "Before I stamp anything, I need a few answers. There is a family on the other side of this door, and they have already heard something about you.",
+    "stampLine": "That settles it. You are expected at a table in {country}, {continent}. They already set a place for the {role}. Try not to start anything before the soup arrives."
+  },
+  "flow": [
+    "carry_on",
+    "family_role",
+    "age_felt",
+    "yearly_gossip",
+    "comfort_food",
+    "handle_drama",
+    "passport_stamp"
+  ],
+  "questions": [
+    {
+      "id": "carry_on",
+      "order": 1,
+      "prompt": "What's in your carry-on?",
+      "sets": "secret",
+      "allowCustom": false,
+      "officerNote": "This stays between us and the person who opens the bag.",
+      "answers": [
+        {
+          "id": "love_letter",
+          "label": "A love letter",
+          "setsValue": "love_letter",
+          "secret": "There is a romance the family does not know about, or a letter the player was never meant to deliver."
+        },
+        {
+          "id": "someone_elses_passport",
+          "label": "Someone else's passport",
+          "setsValue": "someone_elses_passport",
+          "secret": "The player is not exactly who the family thinks, or they are carrying a favour for someone who could not come."
+        },
+        {
+          "id": "live_chicken",
+          "label": "A live chicken",
+          "setsValue": "live_chicken",
+          "secret": "They brought a gift that will not sit quietly: a living present, a peace offering, or tonight's dinner still walking."
+        },
+        {
+          "id": "nothing_at_all",
+          "label": "Nothing at all",
+          "setsValue": "nothing_at_all",
+          "secret": "They came empty-handed, lost the gift on the way, or packed nothing because they might have to leave."
+        }
+      ]
+    },
+    {
+      "id": "family_role",
+      "order": 2,
+      "prompt": "Who are you to this family?",
+      "sets": "role",
+      "allowCustom": false,
+      "officerNote": "They have already set a place. I am only trying to label the chair.",
+      "answers": [
+        {
+          "id": "favourite",
+          "label": "The favourite",
+          "setsValue": "favourite",
+          "role": "The favourite: the one they fuss over, compare everyone to, and will not let leave without a second plate."
+        },
+        {
+          "id": "black_sheep",
+          "label": "The black sheep",
+          "setsValue": "black_sheep",
+          "role": "The black sheep: the one the table already has a story about, fair or not."
+        },
+        {
+          "id": "lost_stranger",
+          "label": "A lost stranger",
+          "setsValue": "lost_stranger",
+          "role": "A lost stranger: they may have taken a wrong turn, and the empty chair may have been meant for them anyway."
+        },
+        {
+          "id": "owes_everyone_money",
+          "label": "The one who owes everyone money",
+          "setsValue": "owes_everyone_money",
+          "role": "The one who owes everyone money: every relative has a slightly different number, and someone will bring it up before dessert."
+        }
+      ]
+    },
+    {
+      "id": "age_felt",
+      "order": 3,
+      "prompt": "How old do you feel?",
+      "sets": "age",
+      "allowCustom": false,
+      "officerNote": "Age on the passport is how old you feel tonight, not how old you look.",
+      "answers": [
+        {
+          "id": "kid",
+          "label": "A kid",
+          "setsValue": "kid",
+          "age": "A kid: small enough that adults talk over them, and sharp enough to hear everything."
+        },
+        {
+          "id": "young_adult",
+          "label": "A young adult",
+          "setsValue": "young_adult",
+          "age": "A young adult: old enough to be asked about marriage, work and why they moved away."
+        },
+        {
+          "id": "parent",
+          "label": "A parent",
+          "setsValue": "parent",
+          "age": "A parent: expected to keep peace, serve food and explain the children."
+        },
+        {
+          "id": "grandparent",
+          "label": "A grandparent",
+          "setsValue": "grandparent",
+          "age": "A grandparent: due respect, a comfortable chair, and the right to tell a story that may not be true."
+        }
+      ]
+    },
+    {
+      "id": "yearly_gossip",
+      "order": 4,
+      "prompt": "What did the family hear about you this year?",
+      "sets": "gossip",
+      "allowCustom": false,
+      "officerNote": "They will treat this as true until you say otherwise.",
+      "answers": [
+        {
+          "id": "got_rich",
+          "label": "You got rich",
+          "setsValue": "got_rich",
+          "gossip": "Someone has already decided how the player should spend it, and on whom."
+        },
+        {
+          "id": "married_in_secret",
+          "label": "You got married in secret",
+          "setsValue": "married_in_secret",
+          "gossip": "There are questions about the spouse, the ceremony, and who was not invited."
+        },
+        {
+          "id": "went_viral",
+          "label": "You went viral",
+          "setsValue": "went_viral",
+          "gossip": "Somebody watched the clip more than once. Somebody else has a moral."
+        },
+        {
+          "id": "vanished",
+          "label": "You vanished",
+          "setsValue": "vanished",
+          "gossip": "They told each other stories. The empty chair has been sitting there long enough to get a plate."
+        }
+      ]
+    },
+    {
+      "id": "comfort_food",
+      "order": 5,
+      "prompt": "What's your comfort food?",
+      "sets": "comfort_food",
+      "cultureLeaning": true,
+      "allowCustom": true,
+      "customLabel": "Say something else",
+      "customPrompt": "Type your comfort food. Be as specific as you like.",
+      "officerNote": "This one helps me aim the stamp. There is no wrong dinner.",
+      "answers": [
+        {
+          "id": "rice_mountain",
+          "label": "A mountain of rice, and someone will argue about who cooked it",
+          "weights": {
+            "nigeria": 3,
+            "tanzania": 3,
+            "kenya": 3,
+            "india": 3,
+            "pakistan": 3,
+            "bangladesh": 3,
+            "indonesia": 3,
+            "philippines": 3,
+            "dominican-republic": 3,
+            "egypt": 2,
+            "uganda": 2,
+            "iran": 2,
+            "turkey": 2,
+            "cuba": 2,
+            "colombia": 2,
+            "ecuador": 2,
+            "vietnam": 2,
+            "china": 2,
+            "algeria": 1,
+            "haiti": 1,
+            "peru": 1,
+            "japan": 1,
+            "south-africa": 1
+          }
+        },
+        {
+          "id": "wrapped_steamed",
+          "label": "Something wrapped in leaves or dough and steamed",
+          "weights": {
+            "mexico": 3,
+            "guatemala": 3,
+            "honduras": 3,
+            "nicaragua": 3,
+            "el-salvador": 3,
+            "venezuela": 3,
+            "china": 3,
+            "vietnam": 3,
+            "uganda": 3,
+            "samoa": 3,
+            "tonga": 3,
+            "fiji": 3,
+            "vanuatu": 3,
+            "indonesia": 2,
+            "ecuador": 2,
+            "bolivia": 2,
+            "philippines": 2,
+            "papua-new-guinea": 2,
+            "solomon-islands": 2,
+            "kiribati": 2,
+            "micronesia": 2,
+            "japan": 2,
+            "colombia": 1,
+            "peru": 1,
+            "ethiopia": 1
+          }
+        },
+        {
+          "id": "meat_and_fire",
+          "label": "Meat and fire: a grill, a spit, or a backyard smoke",
+          "weights": {
+            "south-africa": 3,
+            "kenya": 3,
+            "argentina": 3,
+            "brazil": 3,
+            "uruguay": 3,
+            "paraguay": 3,
+            "chile": 3,
+            "australia": 3,
+            "new-zealand": 3,
+            "united-states": 3,
+            "cuba": 3,
+            "philippines": 3,
+            "papua-new-guinea": 3,
+            "netherlands": 3,
+            "tanzania": 2,
+            "mexico": 2,
+            "dominican-republic": 2,
+            "canada": 2,
+            "nigeria": 2,
+            "uganda": 2,
+            "tonga": 2,
+            "samoa": 2,
+            "fiji": 2,
+            "peru": 2,
+            "colombia": 2,
+            "united-kingdom": 1,
+            "france": 1,
+            "spain": 1,
+            "haiti": 1,
+            "ethiopia": 1
+          }
+        },
+        {
+          "id": "dumplings_soup",
+          "label": "Bread, dumplings or pasta in a rich sauce or soup",
+          "weights": {
+            "italy": 3,
+            "poland": 3,
+            "ukraine": 3,
+            "russia": 3,
+            "germany": 3,
+            "china": 3,
+            "romania": 3,
+            "france": 3,
+            "united-kingdom": 3,
+            "canada": 3,
+            "haiti": 3,
+            "bolivia": 3,
+            "ecuador": 3,
+            "united-states": 2,
+            "turkey": 2,
+            "iran": 2,
+            "japan": 2,
+            "peru": 2,
+            "chile": 2,
+            "spain": 2,
+            "netherlands": 2,
+            "argentina": 1,
+            "brazil": 1
+          }
+        },
+        {
+          "id": "hands_and_stew",
+          "label": "A sour, spicy stew and a soft staple you eat with your hands",
+          "weights": {
+            "ethiopia": 3,
+            "nigeria": 3,
+            "democratic-republic-of-the-congo": 3,
+            "uganda": 3,
+            "kenya": 3,
+            "tanzania": 3,
+            "sudan": 3,
+            "algeria": 3,
+            "egypt": 2,
+            "south-africa": 2,
+            "india": 2,
+            "indonesia": 2,
+            "turkey": 1,
+            "iran": 1,
+            "morocco": 0
+          }
+        },
+        {
+          "id": "many_small_dishes",
+          "label": "A long table of many small dishes, each with a meaning",
+          "weights": {
+            "china": 3,
+            "japan": 3,
+            "iran": 3,
+            "turkey": 3,
+            "india": 3,
+            "spain": 3,
+            "russia": 3,
+            "vietnam": 3,
+            "ethiopia": 3,
+            "egypt": 3,
+            "france": 2,
+            "italy": 2,
+            "algeria": 2,
+            "indonesia": 2,
+            "pakistan": 2,
+            "bangladesh": 2,
+            "netherlands": 2,
+            "united-states": 2,
+            "ukraine": 1,
+            "poland": 1,
+            "romania": 1
+          }
+        },
+        {
+          "id": "seafood_cold",
+          "label": "Seafood, something cold to drink, and no one wants to turn on the oven",
+          "weights": {
+            "australia": 3,
+            "new-zealand": 3,
+            "japan": 3,
+            "philippines": 3,
+            "spain": 3,
+            "chile": 3,
+            "peru": 3,
+            "fiji": 3,
+            "samoa": 3,
+            "kiribati": 3,
+            "micronesia": 3,
+            "tonga": 3,
+            "solomon-islands": 3,
+            "vanuatu": 3,
+            "italy": 2,
+            "cuba": 2,
+            "papua-new-guinea": 2,
+            "vietnam": 2,
+            "indonesia": 2,
+            "netherlands": 2,
+            "mexico": 2,
+            "france": 1,
+            "brazil": 1,
+            "canada": 1,
+            "haiti": 1,
+            "dominican-republic": 1,
+            "united-states": 1
+          }
+        },
+        {
+          "id": "holiday_sweet",
+          "label": "The sweet that only comes out once a year, and an aunt guarding it",
+          "weights": {
+            "france": 3,
+            "italy": 3,
+            "brazil": 3,
+            "argentina": 3,
+            "venezuela": 3,
+            "mexico": 3,
+            "united-states": 3,
+            "united-kingdom": 3,
+            "romania": 3,
+            "poland": 3,
+            "canada": 3,
+            "netherlands": 3,
+            "colombia": 3,
+            "egypt": 3,
+            "germany": 2,
+            "spain": 2,
+            "russia": 2,
+            "chile": 2,
+            "uruguay": 2,
+            "turkey": 2,
+            "philippines": 2,
+            "dominican-republic": 2,
+            "guatemala": 2,
+            "el-salvador": 2,
+            "india": 1,
+            "japan": 1,
+            "china": 1,
+            "nigeria": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "handle_drama",
+      "order": 6,
+      "prompt": "How do you handle drama?",
+      "sets": "drama_style",
+      "cultureLeaning": true,
+      "allowCustom": true,
+      "customLabel": "Say something else",
+      "customPrompt": "Type how you handle it when the table gets loud.",
+      "officerNote": "I am not judging. The family might.",
+      "answers": [
+        {
+          "id": "laugh_it_off",
+          "label": "Laugh it off and change the subject",
+          "weights": {
+            "nigeria": 2,
+            "kenya": 2,
+            "south-africa": 2,
+            "brazil": 2,
+            "mexico": 2,
+            "cuba": 2,
+            "dominican-republic": 2,
+            "colombia": 2,
+            "argentina": 2,
+            "australia": 2,
+            "new-zealand": 2,
+            "philippines": 2,
+            "united-states": 1,
+            "united-kingdom": 1,
+            "spain": 2,
+            "italy": 2,
+            "haiti": 2,
+            "jamaica": 0,
+            "venezuela": 2,
+            "peru": 1,
+            "chile": 1,
+            "uruguay": 2,
+            "paraguay": 2,
+            "fiji": 2,
+            "samoa": 2,
+            "tonga": 2,
+            "ghana": 0,
+            "tanzania": 1,
+            "uganda": 1,
+            "ethiopia": 1,
+            "algeria": 1,
+            "egypt": 1
+          }
+        },
+        {
+          "id": "say_the_quiet_part",
+          "label": "Say the quiet part out loud",
+          "weights": {
+            "nigeria": 2,
+            "kenya": 2,
+            "south-africa": 2,
+            "united-states": 2,
+            "united-kingdom": 2,
+            "netherlands": 2,
+            "australia": 2,
+            "germany": 2,
+            "russia": 2,
+            "poland": 2,
+            "ukraine": 2,
+            "romania": 2,
+            "france": 1,
+            "canada": 1,
+            "new-zealand": 1,
+            "italy": 1,
+            "argentina": 1,
+            "israel": 0
+          }
+        },
+        {
+          "id": "take_elders_side",
+          "label": "Take the elder's side, always",
+          "weights": {
+            "china": 2,
+            "japan": 2,
+            "vietnam": 2,
+            "india": 2,
+            "pakistan": 2,
+            "bangladesh": 2,
+            "indonesia": 2,
+            "iran": 2,
+            "turkey": 2,
+            "nigeria": 2,
+            "ethiopia": 2,
+            "egypt": 2,
+            "algeria": 2,
+            "sudan": 2,
+            "democratic-republic-of-the-congo": 2,
+            "kenya": 2,
+            "uganda": 2,
+            "tanzania": 2,
+            "mexico": 2,
+            "guatemala": 2,
+            "el-salvador": 2,
+            "honduras": 2,
+            "nicaragua": 2,
+            "samoa": 2,
+            "tonga": 2,
+            "fiji": 2,
+            "kiribati": 2,
+            "micronesia": 2,
+            "vanuatu": 2,
+            "solomon-islands": 2,
+            "papua-new-guinea": 2,
+            "south-korea": 0,
+            "philippines": 2,
+            "haiti": 2,
+            "dominican-republic": 2,
+            "peru": 2,
+            "ecuador": 2,
+            "bolivia": 2,
+            "colombia": 1,
+            "italy": 1,
+            "spain": 1,
+            "romania": 1
+          }
+        },
+        {
+          "id": "leave_and_text",
+          "label": "Leave the room and text a cousin",
+          "weights": {
+            "united-states": 2,
+            "canada": 2,
+            "united-kingdom": 2,
+            "australia": 2,
+            "new-zealand": 2,
+            "germany": 2,
+            "netherlands": 2,
+            "france": 2,
+            "south-africa": 1,
+            "nigeria": 1,
+            "kenya": 1,
+            "philippines": 1,
+            "japan": 1,
+            "south-korea": 0,
+            "brazil": 1,
+            "mexico": 1,
+            "india": 1
+          }
+        },
+        {
+          "id": "peace_with_food",
+          "label": "Try to make peace with food",
+          "weights": {
+            "italy": 2,
+            "france": 2,
+            "china": 2,
+            "india": 2,
+            "nigeria": 2,
+            "mexico": 2,
+            "turkey": 2,
+            "iran": 2,
+            "ethiopia": 2,
+            "egypt": 2,
+            "japan": 2,
+            "vietnam": 2,
+            "philippines": 2,
+            "brazil": 2,
+            "argentina": 1,
+            "united-states": 1,
+            "poland": 1,
+            "ukraine": 1,
+            "romania": 1,
+            "algeria": 2,
+            "pakistan": 2,
+            "bangladesh": 2,
+            "indonesia": 2,
+            "greece": 0,
+            "colombia": 1,
+            "peru": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "passport_stamp",
+      "order": 7,
+      "type": "reveal",
+      "prompt": "The officer looks over the form, then the stamp comes down.",
+      "playerChooses": false,
+      "reveals": [
+        "continent",
+        "country"
+      ],
+      "officerNote": "This is the last thing, not the first."
+    }
+  ],
+  "scoring": {
+    "description": "Questions 1–4 set secret, role, age and gossip. They do not add country points. Questions 5 and 6 add the weights on each answer. Custom text is scored with the keyword maps below. Sum country scores, then pick the continent whose countries total the most, then the highest-scoring country on that continent. Ties break at random among the tied options. Every run must land on one of the 60 countries in index.json.",
+    "characterQuestionsDoNotScore": true,
+    "tieBreak": "random_among_tied",
+    "customFoodKeywords": [
+      {
+        "keyword": "jollof",
+        "weights": {
+          "nigeria": 5
+        }
+      },
+      {
+        "keyword": "pounded yam",
+        "weights": {
+          "nigeria": 5
+        }
+      },
+      {
+        "keyword": "egusi",
+        "weights": {
+          "nigeria": 5
+        }
+      },
+      {
+        "keyword": "suya",
+        "weights": {
+          "nigeria": 4,
+          "niger": 0
+        }
+      },
+      {
+        "keyword": "moi moi",
+        "weights": {
+          "nigeria": 4
+        }
+      },
+      {
+        "keyword": "moin moin",
+        "weights": {
+          "nigeria": 4
+        }
+      },
+      {
+        "keyword": "doro wat",
+        "weights": {
+          "ethiopia": 5
+        }
+      },
+      {
+        "keyword": "injera",
+        "weights": {
+          "ethiopia": 5
+        }
+      },
+      {
+        "keyword": "kitfo",
+        "weights": {
+          "ethiopia": 4
+        }
+      },
+      {
+        "keyword": "tibs",
+        "weights": {
+          "ethiopia": 3
+        }
+      },
+      {
+        "keyword": "kitcha",
+        "weights": {
+          "ethiopia": 3
+        }
+      },
+      {
+        "keyword": "fatteh",
+        "weights": {
+          "egypt": 5,
+          "syria": 0,
+          "lebanon": 0
+        }
+      },
+      {
+        "keyword": "kahk",
+        "weights": {
+          "egypt": 5
+        }
+      },
+      {
+        "keyword": "koshari",
+        "weights": {
+          "egypt": 5
+        }
+      },
+      {
+        "keyword": "koshary",
+        "weights": {
+          "egypt": 5
+        }
+      },
+      {
+        "keyword": "molokhia",
+        "weights": {
+          "egypt": 4,
+          "sudan": 2
+        }
+      },
+      {
+        "keyword": "mahshi",
+        "weights": {
+          "egypt": 3,
+          "turkey": 1
+        }
+      },
+      {
+        "keyword": "pondu",
+        "weights": {
+          "democratic-republic-of-the-congo": 5
+        }
+      },
+      {
+        "keyword": "luku",
+        "weights": {
+          "democratic-republic-of-the-congo": 4
+        }
+      },
+      {
+        "keyword": "fufu",
+        "weights": {
+          "democratic-republic-of-the-congo": 3,
+          "nigeria": 3,
+          "uganda": 2
+        }
+      },
+      {
+        "keyword": "liboke",
+        "weights": {
+          "democratic-republic-of-the-congo": 4
+        }
+      },
+      {
+        "keyword": "pilau",
+        "weights": {
+          "tanzania": 4,
+          "kenya": 4
+        }
+      },
+      {
+        "keyword": "nyama choma",
+        "weights": {
+          "kenya": 5,
+          "tanzania": 4
+        }
+      },
+      {
+        "keyword": "ugali",
+        "weights": {
+          "kenya": 4,
+          "tanzania": 4,
+          "uganda": 2
+        }
+      },
+      {
+        "keyword": "mandazi",
+        "weights": {
+          "tanzania": 3,
+          "kenya": 3
+        }
+      },
+      {
+        "keyword": "braai",
+        "weights": {
+          "south-africa": 5
+        }
+      },
+      {
+        "keyword": "malva",
+        "weights": {
+          "south-africa": 5
+        }
+      },
+      {
+        "keyword": "bobotie",
+        "weights": {
+          "south-africa": 4
+        }
+      },
+      {
+        "keyword": "chakalaka",
+        "weights": {
+          "south-africa": 3
+        }
+      },
+      {
+        "keyword": "bunny chow",
+        "weights": {
+          "south-africa": 4
+        }
+      },
+      {
+        "keyword": "pap en vleis",
+        "weights": {
+          "south-africa": 4
+        }
+      },
+      {
+        "keyword": "chapati",
+        "weights": {
+          "kenya": 3,
+          "uganda": 3,
+          "tanzania": 2,
+          "india": 2
+        }
+      },
+      {
+        "keyword": "luwombo",
+        "weights": {
+          "uganda": 5
+        }
+      },
+      {
+        "keyword": "matoke",
+        "weights": {
+          "uganda": 5
+        }
+      },
+      {
+        "keyword": "rolex",
+        "weights": {
+          "uganda": 3
+        }
+      },
+      {
+        "keyword": "kisra",
+        "weights": {
+          "sudan": 5
+        }
+      },
+      {
+        "keyword": "asida",
+        "weights": {
+          "sudan": 4,
+          "libya": 0
+        }
+      },
+      {
+        "keyword": "ful",
+        "weights": {
+          "sudan": 3,
+          "egypt": 3,
+          "ethiopia": 1
+        }
+      },
+      {
+        "keyword": "foul",
+        "weights": {
+          "sudan": 2,
+          "egypt": 2
+        }
+      },
+      {
+        "keyword": "couscous",
+        "weights": {
+          "algeria": 5,
+          "morocco": 0,
+          "tunisia": 0
+        }
+      },
+      {
+        "keyword": "chorba",
+        "weights": {
+          "algeria": 4
+        }
+      },
+      {
+        "keyword": "mekan",
+        "weights": {
+          "algeria": 0
+        }
+      },
+      {
+        "keyword": "mekoued",
+        "weights": {
+          "algeria": 0
+        }
+      },
+      {
+        "keyword": "makroud",
+        "weights": {
+          "algeria": 3
+        }
+      },
+      {
+        "keyword": "yennayer",
+        "weights": {
+          "algeria": 4
+        }
+      },
+      {
+        "keyword": "biryani",
+        "weights": {
+          "india": 4,
+          "pakistan": 4,
+          "bangladesh": 4,
+          "iran": 1
+        }
+      },
+      {
+        "keyword": "thali",
+        "weights": {
+          "india": 4
+        }
+      },
+      {
+        "keyword": "samosa",
+        "weights": {
+          "india": 3,
+          "pakistan": 3,
+          "bangladesh": 2
+        }
+      },
+      {
+        "keyword": "ladoo",
+        "weights": {
+          "india": 3
+        }
+      },
+      {
+        "keyword": "laddu",
+        "weights": {
+          "india": 3
+        }
+      },
+      {
+        "keyword": "dal",
+        "weights": {
+          "india": 3,
+          "pakistan": 2,
+          "bangladesh": 2,
+          "nepal": 0
+        }
+      },
+      {
+        "keyword": "dosa",
+        "weights": {
+          "india": 4
+        }
+      },
+      {
+        "keyword": "roti",
+        "weights": {
+          "india": 2,
+          "pakistan": 2,
+          "malaysia": 0,
+          "south-africa": 1
+        }
+      },
+      {
+        "keyword": "dumpling",
+        "weights": {
+          "china": 4,
+          "japan": 1,
+          "poland": 2,
+          "ukraine": 1
+        }
+      },
+      {
+        "keyword": "jiaozi",
+        "weights": {
+          "china": 5
+        }
+      },
+      {
+        "keyword": "hot pot",
+        "weights": {
+          "china": 4
+        }
+      },
+      {
+        "keyword": "hotpot",
+        "weights": {
+          "china": 4
+        }
+      },
+      {
+        "keyword": "niangao",
+        "weights": {
+          "china": 4
+        }
+      },
+      {
+        "keyword": "nian gao",
+        "weights": {
+          "china": 4
+        }
+      },
+      {
+        "keyword": "peking duck",
+        "weights": {
+          "china": 3
+        }
+      },
+      {
+        "keyword": "rendang",
+        "weights": {
+          "indonesia": 5
+        }
+      },
+      {
+        "keyword": "ketupat",
+        "weights": {
+          "indonesia": 5
+        }
+      },
+      {
+        "keyword": "opor",
+        "weights": {
+          "indonesia": 4
+        }
+      },
+      {
+        "keyword": "nasi tumpeng",
+        "weights": {
+          "indonesia": 4
+        }
+      },
+      {
+        "keyword": "satay",
+        "weights": {
+          "indonesia": 3,
+          "malaysia": 0
+        }
+      },
+      {
+        "keyword": "sate",
+        "weights": {
+          "indonesia": 3
+        }
+      },
+      {
+        "keyword": "sheer khurma",
+        "weights": {
+          "pakistan": 5,
+          "india": 2
+        }
+      },
+      {
+        "keyword": "nihari",
+        "weights": {
+          "pakistan": 5,
+          "india": 2
+        }
+      },
+      {
+        "keyword": "korma",
+        "weights": {
+          "pakistan": 3,
+          "india": 3,
+          "bangladesh": 2
+        }
+      },
+      {
+        "keyword": "seekh",
+        "weights": {
+          "pakistan": 3,
+          "india": 2
+        }
+      },
+      {
+        "keyword": "hilsa",
+        "weights": {
+          "bangladesh": 5
+        }
+      },
+      {
+        "keyword": "ilish",
+        "weights": {
+          "bangladesh": 5
+        }
+      },
+      {
+        "keyword": "pitha",
+        "weights": {
+          "bangladesh": 5,
+          "india": 2
+        }
+      },
+      {
+        "keyword": "payesh",
+        "weights": {
+          "bangladesh": 4
+        }
+      },
+      {
+        "keyword": "panta",
+        "weights": {
+          "bangladesh": 3
+        }
+      },
+      {
+        "keyword": "osechi",
+        "weights": {
+          "japan": 5
+        }
+      },
+      {
+        "keyword": "ozoni",
+        "weights": {
+          "japan": 5
+        }
+      },
+      {
+        "keyword": "mochi",
+        "weights": {
+          "japan": 4
+        }
+      },
+      {
+        "keyword": "sushi",
+        "weights": {
+          "japan": 3
+        }
+      },
+      {
+        "keyword": "ramen",
+        "weights": {
+          "japan": 2
+        }
+      },
+      {
+        "keyword": "soba",
+        "weights": {
+          "japan": 3
+        }
+      },
+      {
+        "keyword": "lechon",
+        "weights": {
+          "philippines": 4,
+          "cuba": 3,
+          "spain": 1
+        }
+      },
+      {
+        "keyword": "quezo de bola",
+        "weights": {
+          "philippines": 4
+        }
+      },
+      {
+        "keyword": "queso de bola",
+        "weights": {
+          "philippines": 4
+        }
+      },
+      {
+        "keyword": "puto",
+        "weights": {
+          "philippines": 3
+        }
+      },
+      {
+        "keyword": "pancit",
+        "weights": {
+          "philippines": 3
+        }
+      },
+      {
+        "keyword": "adobo",
+        "weights": {
+          "philippines": 4,
+          "mexico": 1
+        }
+      },
+      {
+        "keyword": "bánh chưng",
+        "weights": {
+          "vietnam": 5
+        }
+      },
+      {
+        "keyword": "banh chung",
+        "weights": {
+          "vietnam": 5
+        }
+      },
+      {
+        "keyword": "thịt kho",
+        "weights": {
+          "vietnam": 4
+        }
+      },
+      {
+        "keyword": "thit kho",
+        "weights": {
+          "vietnam": 4
+        }
+      },
+      {
+        "keyword": "phở",
+        "weights": {
+          "vietnam": 4
+        }
+      },
+      {
+        "keyword": "pho",
+        "weights": {
+          "vietnam": 4
+        }
+      },
+      {
+        "keyword": "tết",
+        "weights": {
+          "vietnam": 3
+        }
+      },
+      {
+        "keyword": "tet ",
+        "weights": {
+          "vietnam": 3
+        }
+      },
+      {
+        "keyword": "sabzi polo",
+        "weights": {
+          "iran": 5
+        }
+      },
+      {
+        "keyword": "haft-seen",
+        "weights": {
+          "iran": 5
+        }
+      },
+      {
+        "keyword": "haft seen",
+        "weights": {
+          "iran": 5
+        }
+      },
+      {
+        "keyword": "kuku sabzi",
+        "weights": {
+          "iran": 4
+        }
+      },
+      {
+        "keyword": "fesenjan",
+        "weights": {
+          "iran": 4
+        }
+      },
+      {
+        "keyword": "tahdig",
+        "weights": {
+          "iran": 4
+        }
+      },
+      {
+        "keyword": "baklava",
+        "weights": {
+          "turkey": 4,
+          "iran": 1,
+          "algeria": 1
+        }
+      },
+      {
+        "keyword": "börek",
+        "weights": {
+          "turkey": 4
+        }
+      },
+      {
+        "keyword": "borek",
+        "weights": {
+          "turkey": 4
+        }
+      },
+      {
+        "keyword": "kavurma",
+        "weights": {
+          "turkey": 3
+        }
+      },
+      {
+        "keyword": "baklawa",
+        "weights": {
+          "turkey": 2,
+          "algeria": 2,
+          "egypt": 1
+        }
+      },
+      {
+        "keyword": "lokum",
+        "weights": {
+          "turkey": 3
+        }
+      },
+      {
+        "keyword": "olivier",
+        "weights": {
+          "russia": 5,
+          "ukraine": 2
+        }
+      },
+      {
+        "keyword": "seledka",
+        "weights": {
+          "russia": 4
+        }
+      },
+      {
+        "keyword": "herring under",
+        "weights": {
+          "russia": 5
+        }
+      },
+      {
+        "keyword": "pelmeni",
+        "weights": {
+          "russia": 5
+        }
+      },
+      {
+        "keyword": "kholodets",
+        "weights": {
+          "russia": 3
+        }
+      },
+      {
+        "keyword": "stolichny",
+        "weights": {
+          "russia": 3
+        }
+      },
+      {
+        "keyword": "stollen",
+        "weights": {
+          "germany": 5
+        }
+      },
+      {
+        "keyword": "kartoffelsalat",
+        "weights": {
+          "germany": 4
+        }
+      },
+      {
+        "keyword": "sauerbraten",
+        "weights": {
+          "germany": 3
+        }
+      },
+      {
+        "keyword": "goose",
+        "weights": {
+          "germany": 2,
+          "united-kingdom": 1,
+          "france": 1
+        }
+      },
+      {
+        "keyword": "gans",
+        "weights": {
+          "germany": 3
+        }
+      },
+      {
+        "keyword": "pigs in blankets",
+        "weights": {
+          "united-kingdom": 5
+        }
+      },
+      {
+        "keyword": "christmas pudding",
+        "weights": {
+          "united-kingdom": 5
+        }
+      },
+      {
+        "keyword": "mince pie",
+        "weights": {
+          "united-kingdom": 5
+        }
+      },
+      {
+        "keyword": "yorkshire",
+        "weights": {
+          "united-kingdom": 3
+        }
+      },
+      {
+        "keyword": "roast potatoes",
+        "weights": {
+          "united-kingdom": 2,
+          "australia": 1
+        }
+      },
+      {
+        "keyword": "bûche",
+        "weights": {
+          "france": 5
+        }
+      },
+      {
+        "keyword": "buche de noel",
+        "weights": {
+          "france": 5
+        }
+      },
+      {
+        "keyword": "foie gras",
+        "weights": {
+          "france": 4
+        }
+      },
+      {
+        "keyword": "oysters",
+        "weights": {
+          "france": 3,
+          "australia": 1,
+          "united-states": 1
+        }
+      },
+      {
+        "keyword": "réveillon",
+        "weights": {
+          "france": 3
+        }
+      },
+      {
+        "keyword": "reveillon",
+        "weights": {
+          "france": 3
+        }
+      },
+      {
+        "keyword": "panettone",
+        "weights": {
+          "italy": 4,
+          "brazil": 3,
+          "argentina": 2,
+          "peru": 2,
+          "bolivia": 2,
+          "chile": 1
+        }
+      },
+      {
+        "keyword": "tortellini",
+        "weights": {
+          "italy": 4
+        }
+      },
+      {
+        "keyword": "lasagna",
+        "weights": {
+          "italy": 3
+        }
+      },
+      {
+        "keyword": "lasagne",
+        "weights": {
+          "italy": 3
+        }
+      },
+      {
+        "keyword": "feast of the seven",
+        "weights": {
+          "italy": 4
+        }
+      },
+      {
+        "keyword": "turrón",
+        "weights": {
+          "spain": 4,
+          "argentina": 2,
+          "mexico": 1
+        }
+      },
+      {
+        "keyword": "turron",
+        "weights": {
+          "spain": 4,
+          "argentina": 2
+        }
+      },
+      {
+        "keyword": "jamón",
+        "weights": {
+          "spain": 4
+        }
+      },
+      {
+        "keyword": "jamon",
+        "weights": {
+          "spain": 4
+        }
+      },
+      {
+        "keyword": "cochinillo",
+        "weights": {
+          "spain": 4
+        }
+      },
+      {
+        "keyword": "tapas",
+        "weights": {
+          "spain": 3
+        }
+      },
+      {
+        "keyword": "pierogi",
+        "weights": {
+          "poland": 5,
+          "ukraine": 2
+        }
+      },
+      {
+        "keyword": "barszcz",
+        "weights": {
+          "poland": 5
+        }
+      },
+      {
+        "keyword": "borscht",
+        "weights": {
+          "ukraine": 4,
+          "poland": 2,
+          "russia": 2
+        }
+      },
+      {
+        "keyword": "kutia",
+        "weights": {
+          "poland": 3,
+          "ukraine": 5
+        }
+      },
+      {
+        "keyword": "kutya",
+        "weights": {
+          "ukraine": 5
+        }
+      },
+      {
+        "keyword": "opłatek",
+        "weights": {
+          "poland": 4
+        }
+      },
+      {
+        "keyword": "oplatek",
+        "weights": {
+          "poland": 4
+        }
+      },
+      {
+        "keyword": "carp",
+        "weights": {
+          "poland": 3,
+          "ukraine": 2,
+          "czech": 0
+        }
+      },
+      {
+        "keyword": "varenyky",
+        "weights": {
+          "ukraine": 5
+        }
+      },
+      {
+        "keyword": "vareniki",
+        "weights": {
+          "ukraine": 4,
+          "russia": 2
+        }
+      },
+      {
+        "keyword": "holubtsi",
+        "weights": {
+          "ukraine": 4
+        }
+      },
+      {
+        "keyword": "sarmale",
+        "weights": {
+          "romania": 5
+        }
+      },
+      {
+        "keyword": "cozonac",
+        "weights": {
+          "romania": 5
+        }
+      },
+      {
+        "keyword": "piftie",
+        "weights": {
+          "romania": 4
+        }
+      },
+      {
+        "keyword": "mici",
+        "weights": {
+          "romania": 3
+        }
+      },
+      {
+        "keyword": "gourmetten",
+        "weights": {
+          "netherlands": 5
+        }
+      },
+      {
+        "keyword": "oliebollen",
+        "weights": {
+          "netherlands": 5
+        }
+      },
+      {
+        "keyword": "banketstaaf",
+        "weights": {
+          "netherlands": 4
+        }
+      },
+      {
+        "keyword": "kerststol",
+        "weights": {
+          "netherlands": 4
+        }
+      },
+      {
+        "keyword": "stamppot",
+        "weights": {
+          "netherlands": 3
+        }
+      },
+      {
+        "keyword": "turkey",
+        "weights": {
+          "united-states": 3,
+          "canada": 3,
+          "united-kingdom": 2,
+          "brazil": 1,
+          "peru": 1,
+          "el-salvador": 2
+        }
+      },
+      {
+        "keyword": "stuffing",
+        "weights": {
+          "united-states": 4,
+          "canada": 3
+        }
+      },
+      {
+        "keyword": "pumpkin pie",
+        "weights": {
+          "united-states": 5,
+          "canada": 2
+        }
+      },
+      {
+        "keyword": "pecan pie",
+        "weights": {
+          "united-states": 4
+        }
+      },
+      {
+        "keyword": "cranberry",
+        "weights": {
+          "united-states": 3,
+          "canada": 2
+        }
+      },
+      {
+        "keyword": "tamales",
+        "weights": {
+          "mexico": 4,
+          "guatemala": 4,
+          "honduras": 3,
+          "el-salvador": 3,
+          "nicaragua": 2,
+          "united-states": 1
+        }
+      },
+      {
+        "keyword": "bacalao",
+        "weights": {
+          "mexico": 3,
+          "spain": 2,
+          "portugal": 0,
+          "cuba": 1
+        }
+      },
+      {
+        "keyword": "romeritos",
+        "weights": {
+          "mexico": 5
+        }
+      },
+      {
+        "keyword": "ponche",
+        "weights": {
+          "mexico": 3,
+          "guatemala": 3
+        }
+      },
+      {
+        "keyword": "buñuelos",
+        "weights": {
+          "mexico": 3,
+          "colombia": 4,
+          "spain": 1
+        }
+      },
+      {
+        "keyword": "bunuelos",
+        "weights": {
+          "mexico": 3,
+          "colombia": 4
+        }
+      },
+      {
+        "keyword": "tourtière",
+        "weights": {
+          "canada": 5
+        }
+      },
+      {
+        "keyword": "tourtiere",
+        "weights": {
+          "canada": 5
+        }
+      },
+      {
+        "keyword": "butter tart",
+        "weights": {
+          "canada": 5
+        }
+      },
+      {
+        "keyword": "poutine",
+        "weights": {
+          "canada": 3
+        }
+      },
+      {
+        "keyword": "nanaimo",
+        "weights": {
+          "canada": 3
+        }
+      },
+      {
+        "keyword": "soup joumou",
+        "weights": {
+          "haiti": 5
+        }
+      },
+      {
+        "keyword": "joumou",
+        "weights": {
+          "haiti": 5
+        }
+      },
+      {
+        "keyword": "griot",
+        "weights": {
+          "haiti": 4
+        }
+      },
+      {
+        "keyword": "diri ak djon",
+        "weights": {
+          "haiti": 4
+        }
+      },
+      {
+        "keyword": "kremas",
+        "weights": {
+          "haiti": 3
+        }
+      },
+      {
+        "keyword": "congrí",
+        "weights": {
+          "cuba": 4
+        }
+      },
+      {
+        "keyword": "congri",
+        "weights": {
+          "cuba": 4
+        }
+      },
+      {
+        "keyword": "lechón",
+        "weights": {
+          "cuba": 3,
+          "philippines": 3,
+          "dominican-republic": 2
+        }
+      },
+      {
+        "keyword": "yuca con mojo",
+        "weights": {
+          "cuba": 4
+        }
+      },
+      {
+        "keyword": "moros",
+        "weights": {
+          "cuba": 3,
+          "dominican-republic": 2
+        }
+      },
+      {
+        "keyword": "moro de guandules",
+        "weights": {
+          "dominican-republic": 5
+        }
+      },
+      {
+        "keyword": "pasteles en hoja",
+        "weights": {
+          "dominican-republic": 5
+        }
+      },
+      {
+        "keyword": "telera",
+        "weights": {
+          "dominican-republic": 3
+        }
+      },
+      {
+        "keyword": "nacatamales",
+        "weights": {
+          "honduras": 4,
+          "nicaragua": 5
+        }
+      },
+      {
+        "keyword": "nacatamal",
+        "weights": {
+          "honduras": 4,
+          "nicaragua": 5
+        }
+      },
+      {
+        "keyword": "torrejas",
+        "weights": {
+          "honduras": 3,
+          "el-salvador": 2,
+          "spain": 1
+        }
+      },
+      {
+        "keyword": "gallo pinto",
+        "weights": {
+          "nicaragua": 4,
+          "costa-rica": 0
+        }
+      },
+      {
+        "keyword": "panes con pavo",
+        "weights": {
+          "el-salvador": 5
+        }
+      },
+      {
+        "keyword": "pupusas",
+        "weights": {
+          "el-salvador": 5
+        }
+      },
+      {
+        "keyword": "farofa",
+        "weights": {
+          "brazil": 5
+        }
+      },
+      {
+        "keyword": "rabanada",
+        "weights": {
+          "brazil": 5
+        }
+      },
+      {
+        "keyword": "chester",
+        "weights": {
+          "brazil": 4
+        }
+      },
+      {
+        "keyword": "peru assado",
+        "weights": {
+          "brazil": 3
+        }
+      },
+      {
+        "keyword": "feijoada",
+        "weights": {
+          "brazil": 3
+        }
+      },
+      {
+        "keyword": "natilla",
+        "weights": {
+          "colombia": 5,
+          "spain": 1,
+          "mexico": 1
+        }
+      },
+      {
+        "keyword": "ajiaco",
+        "weights": {
+          "colombia": 4,
+          "cuba": 1
+        }
+      },
+      {
+        "keyword": "buñuelo",
+        "weights": {
+          "colombia": 4,
+          "mexico": 2
+        }
+      },
+      {
+        "keyword": "lechona",
+        "weights": {
+          "colombia": 4
+        }
+      },
+      {
+        "keyword": "asado",
+        "weights": {
+          "argentina": 4,
+          "uruguay": 4,
+          "paraguay": 3,
+          "chile": 3
+        }
+      },
+      {
+        "keyword": "vitel tonné",
+        "weights": {
+          "argentina": 5
+        }
+      },
+      {
+        "keyword": "vitel tonne",
+        "weights": {
+          "argentina": 5
+        }
+      },
+      {
+        "keyword": "pan dulce",
+        "weights": {
+          "argentina": 3,
+          "uruguay": 3,
+          "mexico": 2
+        }
+      },
+      {
+        "keyword": "sidra",
+        "weights": {
+          "argentina": 2,
+          "spain": 2,
+          "uruguay": 2,
+          "mexico": 1,
+          "paraguay": 2
+        }
+      },
+      {
+        "keyword": "ceviche",
+        "weights": {
+          "peru": 5,
+          "ecuador": 3,
+          "chile": 2,
+          "mexico": 1
+        }
+      },
+      {
+        "keyword": "ají de gallina",
+        "weights": {
+          "peru": 5
+        }
+      },
+      {
+        "keyword": "aji de gallina",
+        "weights": {
+          "peru": 5
+        }
+      },
+      {
+        "keyword": "panetón",
+        "weights": {
+          "peru": 4,
+          "bolivia": 3,
+          "ecuador": 2
+        }
+      },
+      {
+        "keyword": "paneton",
+        "weights": {
+          "peru": 4,
+          "bolivia": 3
+        }
+      },
+      {
+        "keyword": "hallacas",
+        "weights": {
+          "venezuela": 5
+        }
+      },
+      {
+        "keyword": "hallaca",
+        "weights": {
+          "venezuela": 5
+        }
+      },
+      {
+        "keyword": "pan de jamón",
+        "weights": {
+          "venezuela": 5
+        }
+      },
+      {
+        "keyword": "pan de jamon",
+        "weights": {
+          "venezuela": 5
+        }
+      },
+      {
+        "keyword": "pernil",
+        "weights": {
+          "venezuela": 3,
+          "puerto-rico": 0,
+          "dominican-republic": 2
+        }
+      },
+      {
+        "keyword": "cola de mono",
+        "weights": {
+          "chile": 5
+        }
+      },
+      {
+        "keyword": "pan de pascua",
+        "weights": {
+          "chile": 5
+        }
+      },
+      {
+        "keyword": "pastel de choclo",
+        "weights": {
+          "chile": 3
+        }
+      },
+      {
+        "keyword": "fanesca",
+        "weights": {
+          "ecuador": 5
+        }
+      },
+      {
+        "keyword": "hornado",
+        "weights": {
+          "ecuador": 4
+        }
+      },
+      {
+        "keyword": "pristiños",
+        "weights": {
+          "ecuador": 4
+        }
+      },
+      {
+        "keyword": "pristinos",
+        "weights": {
+          "ecuador": 4
+        }
+      },
+      {
+        "keyword": "canelazo",
+        "weights": {
+          "ecuador": 3,
+          "colombia": 2
+        }
+      },
+      {
+        "keyword": "picana",
+        "weights": {
+          "bolivia": 5
+        }
+      },
+      {
+        "keyword": "salteñas",
+        "weights": {
+          "bolivia": 3
+        }
+      },
+      {
+        "keyword": "saltenas",
+        "weights": {
+          "bolivia": 3
+        }
+      },
+      {
+        "keyword": "sopa paraguaya",
+        "weights": {
+          "paraguay": 5
+        }
+      },
+      {
+        "keyword": "chipa",
+        "weights": {
+          "paraguay": 5
+        }
+      },
+      {
+        "keyword": "clericó",
+        "weights": {
+          "uruguay": 4,
+          "argentina": 2
+        }
+      },
+      {
+        "keyword": "clerico",
+        "weights": {
+          "uruguay": 4,
+          "argentina": 2
+        }
+      },
+      {
+        "keyword": "chivito",
+        "weights": {
+          "uruguay": 3
+        }
+      },
+      {
+        "keyword": "pavlova",
+        "weights": {
+          "australia": 4,
+          "new-zealand": 4
+        }
+      },
+      {
+        "keyword": "prawns",
+        "weights": {
+          "australia": 3,
+          "new-zealand": 2
+        }
+      },
+      {
+        "keyword": "barbie",
+        "weights": {
+          "australia": 3
+        }
+      },
+      {
+        "keyword": "barbecue",
+        "weights": {
+          "australia": 2,
+          "new-zealand": 2,
+          "united-states": 2,
+          "south-africa": 1
+        }
+      },
+      {
+        "keyword": "vegemite",
+        "weights": {
+          "australia": 3
+        }
+      },
+      {
+        "keyword": "mumu",
+        "weights": {
+          "papua-new-guinea": 5
+        }
+      },
+      {
+        "keyword": "kaukau",
+        "weights": {
+          "papua-new-guinea": 5
+        }
+      },
+      {
+        "keyword": "kūmara",
+        "weights": {
+          "new-zealand": 3
+        }
+      },
+      {
+        "keyword": "kumara",
+        "weights": {
+          "new-zealand": 3,
+          "papua-new-guinea": 1
+        }
+      },
+      {
+        "keyword": "hangi",
+        "weights": {
+          "new-zealand": 4
+        }
+      },
+      {
+        "keyword": "lovo",
+        "weights": {
+          "fiji": 5
+        }
+      },
+      {
+        "keyword": "kokoda",
+        "weights": {
+          "fiji": 5
+        }
+      },
+      {
+        "keyword": "palusami",
+        "weights": {
+          "fiji": 3,
+          "samoa": 4,
+          "tonga": 2
+        }
+      },
+      {
+        "keyword": "laplap",
+        "weights": {
+          "vanuatu": 5
+        }
+      },
+      {
+        "keyword": "tuluk",
+        "weights": {
+          "vanuatu": 4
+        }
+      },
+      {
+        "keyword": "to'ona'i",
+        "weights": {
+          "samoa": 5
+        }
+      },
+      {
+        "keyword": "toonai",
+        "weights": {
+          "samoa": 5
+        }
+      },
+      {
+        "keyword": "umu",
+        "weights": {
+          "samoa": 4,
+          "tonga": 3,
+          "kiribati": 2,
+          "new-zealand": 1
+        }
+      },
+      {
+        "keyword": "oka",
+        "weights": {
+          "samoa": 4,
+          "tonga": 3
+        }
+      },
+      {
+        "keyword": "pisupo",
+        "weights": {
+          "samoa": 3
+        }
+      },
+      {
+        "keyword": "sapasui",
+        "weights": {
+          "samoa": 4
+        }
+      },
+      {
+        "keyword": "babai",
+        "weights": {
+          "kiribati": 5
+        }
+      },
+      {
+        "keyword": "coconut crab",
+        "weights": {
+          "kiribati": 4,
+          "vanuatu": 2,
+          "micronesia": 2
+        }
+      },
+      {
+        "keyword": "lu pulu",
+        "weights": {
+          "tonga": 5
+        }
+      },
+      {
+        "keyword": "lu sipi",
+        "weights": {
+          "tonga": 4
+        }
+      },
+      {
+        "keyword": "'ota 'ika",
+        "weights": {
+          "tonga": 4
+        }
+      },
+      {
+        "keyword": "ota ika",
+        "weights": {
+          "tonga": 4
+        }
+      },
+      {
+        "keyword": "kai pola",
+        "weights": {
+          "tonga": 4
+        }
+      },
+      {
+        "keyword": "kamadipw",
+        "weights": {
+          "micronesia": 5
+        }
+      },
+      {
+        "keyword": "sakau",
+        "weights": {
+          "micronesia": 4
+        }
+      },
+      {
+        "keyword": "breadfruit",
+        "weights": {
+          "micronesia": 3,
+          "samoa": 2,
+          "tonga": 2,
+          "kiribati": 2,
+          "fiji": 1
+        }
+      },
+      {
+        "keyword": "poi",
+        "weights": {
+          "micronesia": 1
+        }
+      },
+      {
+        "keyword": "motu",
+        "weights": {
+          "solomon-islands": 3,
+          "papua-new-guinea": 1
+        }
+      },
+      {
+        "keyword": "taro",
+        "weights": {
+          "solomon-islands": 2,
+          "samoa": 2,
+          "tonga": 2,
+          "fiji": 2,
+          "vanuatu": 2,
+          "kiribati": 2,
+          "micronesia": 2
+        }
+      }
+    ],
+    "customDramaKeywords": [
+      {
+        "keyword": "laugh",
+        "useAnswerId": "laugh_it_off"
+      },
+      {
+        "keyword": "joke",
+        "useAnswerId": "laugh_it_off"
+      },
+      {
+        "keyword": "funny",
+        "useAnswerId": "laugh_it_off"
+      },
+      {
+        "keyword": "change the subject",
+        "useAnswerId": "laugh_it_off"
+      },
+      {
+        "keyword": "quiet part",
+        "useAnswerId": "say_the_quiet_part"
+      },
+      {
+        "keyword": "tell the truth",
+        "useAnswerId": "say_the_quiet_part"
+      },
+      {
+        "keyword": "say it",
+        "useAnswerId": "say_the_quiet_part"
+      },
+      {
+        "keyword": "blunt",
+        "useAnswerId": "say_the_quiet_part"
+      },
+      {
+        "keyword": "honest",
+        "useAnswerId": "say_the_quiet_part"
+      },
+      {
+        "keyword": "elder",
+        "useAnswerId": "take_elders_side"
+      },
+      {
+        "keyword": "respect",
+        "useAnswerId": "take_elders_side"
+      },
+      {
+        "keyword": "grandma",
+        "useAnswerId": "take_elders_side"
+      },
+      {
+        "keyword": "grandfather",
+        "useAnswerId": "take_elders_side"
+      },
+      {
+        "keyword": "listen to the old",
+        "useAnswerId": "take_elders_side"
+      },
+      {
+        "keyword": "text",
+        "useAnswerId": "leave_and_text"
+      },
+      {
+        "keyword": "leave",
+        "useAnswerId": "leave_and_text"
+      },
+      {
+        "keyword": "walk out",
+        "useAnswerId": "leave_and_text"
+      },
+      {
+        "keyword": "whatsapp",
+        "useAnswerId": "leave_and_text"
+      },
+      {
+        "keyword": "phone",
+        "useAnswerId": "leave_and_text"
+      },
+      {
+        "keyword": "food",
+        "useAnswerId": "peace_with_food"
+      },
+      {
+        "keyword": "feed",
+        "useAnswerId": "peace_with_food"
+      },
+      {
+        "keyword": "make peace",
+        "useAnswerId": "peace_with_food"
+      },
+      {
+        "keyword": "serve",
+        "useAnswerId": "peace_with_food"
+      },
+      {
+        "keyword": "plate",
+        "useAnswerId": "peace_with_food"
+      }
+    ],
+    "unmatchedCustomFood": "If no keyword hits, give +1 to any country whose dish names or notes contain a word of 4+ letters from the typed answer (case-insensitive). If still nothing matches, score 0 from this question and rely on the drama answer and, if needed, a random country from a random continent."
+  },
+  "tableRules": {
+    "freeChat": true,
+    "relativesTalkLikePeople": true,
+    "bigMoments": {
+      "rule": "Offer 2–3 choices plus 'say something else'.",
+      "beats": [
+        "seating",
+        "toast",
+        "secret",
+        "dessert"
+      ],
+      "saySomethingElseLabel": "Say something else"
+    },
+    "endings": [
+      "good",
+      "bad",
+      "strange"
+    ],
+    "neverEndingTable": "Each country keeps a ledger. The next guest hears what happened to the last one. The Weird Uncle may mention another country's table."
+  },
+  "passportFields": [
+    "country",
+    "continent",
+    "role",
+    "age",
+    "secret",
+    "gossip",
+    "comfort_food",
+    "drama_style"
+  ]
+}

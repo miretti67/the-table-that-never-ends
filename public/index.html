@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0f12">
+<title>The Table That Never Ends</title>
+<meta name="description" content="Clear immigration. Get stamped into a stranger's family holiday dinner. The family will remember you.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Special+Elite&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕯️</text></svg>">
+</head>
+<body>
+<main id="app">
+
+  <!-- 1. passport cover -->
+  <section id="s-cover" class="screen active">
+    <div class="cover">
+      <div class="cover-emblem">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/><ellipse cx="60" cy="72" rx="34" ry="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M48 58v-18M60 58v-24M72 58v-18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M48 36c-2-4 2-6 0-9M60 30c-2-4 2-6 0-9M72 36c-2-4 2-6 0-9" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      </div>
+      <p class="cover-kicker">HOLIDAY ARRIVALS · TERMINAL ∞</p>
+      <h1 class="cover-title">The Table<br>That Never Ends</h1>
+      <p class="cover-sub">A family is waiting on the other side of this door.<br>They have already heard something about you.</p>
+      <p class="cover-stats" id="cover-stats" style="white-space:pre-line"></p>
+      <label class="cover-field">
+        <span>Name as it will appear in the ledger</span>
+        <input id="guest-name" maxlength="24" autocomplete="given-name" placeholder="Your name">
+      </label>
+      <button id="btn-start" class="btn gold">Approach the booth</button>
+      <p class="cover-foot" id="returning"></p>
+    </div>
+  </section>
+
+  <!-- 2. immigration interview -->
+  <section id="s-interview" class="screen">
+    <div class="page paper">
+      <header class="page-head">
+        <span class="mono">IMMIGRATION · FORM 7-B</span>
+        <span class="mono" id="q-count">1 / 7</span>
+      </header>
+      <div class="officer">
+        <div class="officer-badge">OFFICER</div>
+        <p id="officer-line" class="typed"></p>
+      </div>
+      <h2 id="q-prompt" class="q-prompt"></h2>
+      <p id="q-note" class="q-note"></p>
+      <div id="q-answers" class="answers"></div>
+      <form id="q-custom" class="custom hidden"><input id="q-custom-input" maxlength="80"><button class="btn small">Declare</button></form>
+      <div class="stamps-row" id="stamps-row"></div>
+    </div>
+  </section>
+
+  <!-- 3. stamp reveal -->
+  <section id="s-stamp" class="screen">
+    <div class="page paper datapage" id="datapage">
+      <header class="page-head"><span class="mono">PASSPORT · PASSEPORT · PASAPORTE</span><span class="mono" id="pp-no"></span></header>
+      <div class="pp-grid">
+        <div class="pp-photo"><div class="silhouette"></div><span class="mono">HOLDER</span></div>
+        <dl class="pp-fields">
+          <dt>Surname / Given name</dt><dd id="pp-name"></dd>
+          <dt>Role at table</dt><dd id="pp-role"></dd>
+          <dt>Feels like</dt><dd id="pp-age"></dd>
+          <dt>Carry-on</dt><dd id="pp-secret"></dd>
+          <dt>Rumour on file</dt><dd id="pp-gossip"></dd>
+        </dl>
+      </div>
+      <div class="mrz mono" id="pp-mrz"></div>
+      <div class="stamp-zone">
+        <div class="ink-stamp" id="big-stamp">
+          <span class="st-top" id="st-continent"></span>
+          <span class="st-country" id="st-country"></span>
+          <span class="st-bottom">ADMITTED · DINNER ONLY</span>
+        </div>
+      </div>
+      <p class="officer-after typed" id="stamp-line"></p>
+      <button id="btn-door" class="btn dark hidden">Walk through the door →</button>
+    </div>
+  </section>
+
+  <!-- 4. dinner -->
+  <section id="s-dinner" class="screen">
+    <div class="dinner">
+      <div class="room">
+        <div class="room-head">
+          <div><span class="mono dim" id="d-holiday"></span><h3 id="d-country"></h3></div>
+          <div class="round-pill" id="d-round">Round 1 / 4</div>
+        </div>
+        <div class="table-wrap">
+          <div class="table" id="table">
+            <div class="cloth"></div>
+            <div class="candle c1"><i></i></div><div class="candle c2"><i></i></div><div class="candle c3"><i></i></div>
+            <div class="dishes" id="dishes"></div>
+          </div>
+          <div class="seats" id="seats"></div>
+        </div>
+        <div class="ledger-strip mono" id="ledger-strip"></div>
+      </div>
+      <div class="chat" id="chat"></div>
+      <div class="moment" id="moment">
+        <div class="moment-title mono" id="moment-title"></div>
+        <div class="choices" id="choices"></div>
+      </div>
+      <form class="composer" id="composer">
+        <span class="mode-tag hidden" id="mode-tag">your move ✶</span>
+        <input id="say" placeholder="Say something to the table…" maxlength="300" autocomplete="off">
+        <button class="send" aria-label="Send">➤</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. ending -->
+  <section id="s-end" class="screen">
+    <div class="end">
+      <p class="mono dim center">EXIT VISA</p>
+      <h2 class="center end-title" id="end-title"></h2>
+      <canvas id="card" width="1200" height="675"></canvas>
+      <p class="center end-verdict" id="end-verdict"></p>
+      <div class="end-actions">
+        <a class="btn gold" id="btn-download" download="table-that-never-ends.png">Save passport page</a>
+        <a class="btn ghost" id="btn-share" target="_blank" rel="noopener">Share on X</a>
+        <button class="btn ghost" id="btn-again">Take another flight</button>
+      </div>
+      <details class="ledger-view" id="ledger-view"><summary>Open the uncle's ledger</summary><div id="ledger-list"></div></details>
+    </div>
+  </section>
+
+  <div id="loading" class="loading hidden"><div class="plate-spin"></div><p id="loading-text">The family is setting the table…</p></div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
