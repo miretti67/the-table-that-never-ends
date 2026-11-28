@@ -5,6 +5,8 @@
 //   LLM_PROVIDER=sprites-ollama      SPRITES_CONNECTION_ID=conn_xxx   (Ollama Cloud via the Sprites gateway)
 //   LLM_PROVIDER=sprites-openrouter  SPRITES_CONNECTION_ID=conn_xxx   (OpenRouter via the Sprites gateway)
 // The gateway attaches the real key, so no key ever lives on the Sprite.
+// If the connector returns 402/401/403 and GROQ_API_KEY is set in the process
+// env, chatJson falls back to Groq so a demo can still have live dialogue.
 // Off-Sprite fallbacks: ollama (OLLAMA_API_KEY), openrouter (OPENROUTER_API_KEY), groq (GROQ_API_KEY), mock.
 
 const env = process.env;
@@ -54,12 +56,25 @@ async function discover() {
     else console.warn('[llm] no', want, 'connector in /v1/gateway/list — set SPRITES_CONNECTION_ID or SPRITES_GATEWAY_URL');
   } catch (e) { console.warn('[llm] gateway discovery failed', e.message); }
 }
+
 const models = (env.LLM_MODEL || preset.models).split(/[,;]/).map((s) => s.trim()).filter(Boolean);
 const latencies = [];
-const cooldown = new Map(); // model -> until timestamp (after a 429)
+const cooldown = new Map(); // model -> until timestamp (after a 429/402)
 let lastStatus = null;
+let lastBackend = provider;
 // json_object mode: on for groq/openrouter, off for Ollama (unsupported there); override with LLM_JSON_MODE=1/0
 const jsonMode = env.LLM_JSON_MODE ? env.LLM_JSON_MODE === '1' : !/ollama/.test(provider);
+const groqFallbackEnabled = !!(env.GROQ_API_KEY && String(provider).startsWith('sprites-'));
+
+function groqFallback() {
+  const g = PRESETS.groq();
+  return {
+    ...g,
+    models: (env.GROQ_MODEL || g.models).split(/[,;]/).map((s) => s.trim()).filter(Boolean),
+    backend: 'groq',
+    useJson: env.LLM_JSON_MODE ? env.LLM_JSON_MODE === '1' : true,
+  };
+}
 
 function extractJson(text) {
   if (!text) return null;
@@ -69,38 +84,39 @@ function extractJson(text) {
   return null;
 }
 
-async function chatJson(messages, { maxTokens = 600, temperature = 0.9, timeoutMs = 20000 } = {}) {
-  if (provider === 'mock') return null;
-  await discover();
+function modelsBlocked(list) {
+  if (!list.length) return true;
+  return list.every((m) => (cooldown.get(m) || 0) - Date.now() > 10000);
+}
+
+async function tryModels(cfg, modelList, useJson, messages, { maxTokens, temperature, timeoutMs }) {
   let lastErr;
-  // if every model is cooling down after a 429, wait (briefly) for the first one to free up
-  const soonest = Math.min(...models.map((m) => cooldown.get(m) || 0));
-  if (soonest - Date.now() > 10000) return null; // long backoff (402/401/403): fail fast, caller uses canned lines
-  if (soonest > Date.now()) await new Promise((r) => setTimeout(r, Math.min(9000, soonest - Date.now() + 150)));
-  const order = [...models].sort((a, b) => (cooldown.get(a) || 0) - (cooldown.get(b) || 0));
+  const soonest = Math.min(...modelList.map((m) => cooldown.get(m) || 0));
+  if (soonest > Date.now() && soonest - Date.now() <= 10000) {
+    await new Promise((r) => setTimeout(r, Math.min(9000, soonest - Date.now() + 150)));
+  }
+  const order = [...modelList].sort((a, b) => (cooldown.get(a) || 0) - (cooldown.get(b) || 0));
   for (const model of order) {
     if ((cooldown.get(model) || 0) > Date.now()) continue;
     const body = { model, messages, max_tokens: maxTokens, temperature };
-    // Ollama Cloud doesn't support structured outputs, so only ask for json_object where it's known to work.
-    if (jsonMode) body.response_format = { type: 'json_object' };
+    if (useJson) body.response_format = { type: 'json_object' };
     if (/gpt-oss/.test(model)) body.reasoning_effort = 'low';
     const t0 = Date.now();
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-      const res = await fetch(`${preset.base}/chat/completions`, {
+      const res = await fetch(`${cfg.base}/chat/completions`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${preset.key}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.key}` },
         body: JSON.stringify(body),
         signal: ctrl.signal,
       });
       clearTimeout(timer);
+      lastStatus = res.status;
       if (res.status === 402 || res.status === 401 || res.status === 403) {
-        // out of credits / no access: don't hammer it every turn, back off for 2 minutes
         const txt = (await res.text()).slice(0, 160);
         cooldown.set(model, Date.now() + 2 * 60 * 1000);
         lastErr = new Error(`${model} ${res.status}: ${txt}`);
-        lastStatus = res.status;
         continue;
       }
       if (res.status === 429 || res.status >= 500) {
@@ -113,12 +129,36 @@ async function chatJson(messages, { maxTokens = 600, temperature = 0.9, timeoutM
       if (!res.ok) { lastErr = new Error(`${model} ${res.status}: ${(await res.text()).slice(0, 200)}`); continue; }
       const data = await res.json();
       const ms = Date.now() - t0;
-      latencies.push({ model, ms, at: Date.now() });
-      if (latencies.length > 200) latencies.shift();
       const parsed = extractJson(data.choices?.[0]?.message?.content);
-      if (parsed) return parsed;
+      if (parsed) {
+        lastBackend = cfg.backend || provider;
+        latencies.push({ model, ms, at: Date.now(), backend: lastBackend });
+        if (latencies.length > 200) latencies.shift();
+        return { parsed };
+      }
       lastErr = new Error(`${model} returned non-JSON`);
     } catch (e) { lastErr = e; }
+  }
+  return { lastErr };
+}
+
+async function chatJson(messages, { maxTokens = 600, temperature = 0.9, timeoutMs = 20000 } = {}) {
+  if (provider === 'mock') return null;
+  await discover();
+  let lastErr;
+  const opts = { maxTokens, temperature, timeoutMs };
+  if (!modelsBlocked(models)) {
+    const out = await tryModels({ ...preset, backend: provider }, models, jsonMode, messages, opts);
+    if (out.parsed) return out.parsed;
+    lastErr = out.lastErr;
+  }
+  if (groqFallbackEnabled) {
+    const g = groqFallback();
+    if (!modelsBlocked(g.models)) {
+      const out = await tryModels(g, g.models, g.useJson, messages, opts);
+      if (out.parsed) return out.parsed;
+      lastErr = out.lastErr || lastErr;
+    }
   }
   console.warn('[llm] all models failed:', lastErr?.message);
   return null;
@@ -127,7 +167,21 @@ async function chatJson(messages, { maxTokens = 600, temperature = 0.9, timeoutM
 function stats() {
   const ms = latencies.map((l) => l.ms).sort((a, b) => a - b);
   const q = (p) => (ms.length ? ms[Math.min(ms.length - 1, Math.floor(p * ms.length))] : null);
-  return { provider, connector: preset.connector, base: preset.base && preset.base.replace(/conn_[^/]+/, 'conn_…'), models, calls: ms.length, lastStatus, jsonMode, p50_ms: q(0.5), p90_ms: q(0.9), max_ms: ms[ms.length - 1] || null };
+  const redactedBase = preset.base && String(preset.base).replace(/\/(ollama|openrouter)\/[^/]+/, '/$1/…');
+  return {
+    provider,
+    connector: preset.connector,
+    base: redactedBase,
+    models,
+    fallback: groqFallbackEnabled ? 'groq' : null,
+    using: lastBackend,
+    calls: ms.length,
+    lastStatus,
+    jsonMode,
+    p50_ms: q(0.5),
+    p90_ms: q(0.9),
+    max_ms: ms[ms.length - 1] || null,
+  };
 }
 
 module.exports = { chatJson, stats, provider, isMock: provider === 'mock' };
