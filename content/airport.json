@@ -13,6 +13,7 @@
     "carry_on",
     "family_role",
     "age_felt",
+    "address",
     "yearly_gossip",
     "comfort_food",
     "handle_drama",
@@ -122,8 +123,46 @@
       ]
     },
     {
-      "id": "yearly_gossip",
+      "id": "address",
       "order": 4,
+      "type": "quick_pick",
+      "prompt": "How should the family address you?",
+      "sets": "address",
+      "passportField": "passport.address",
+      "allowCustom": true,
+      "customLabel": "Say something else",
+      "customPrompt": "Type how the family should address you.",
+      "customSetsValue": "custom",
+      "officerNote": "This only changes the words they use. The passport photo is the same plain silhouette for everyone.",
+      "passportPhoto": {
+        "art": "plain_silhouette_with_stamp",
+        "genderedArt": false,
+        "note": "Always one plain silhouette with a stamp. No gendered art, no icon ids. This step never changes images — only the words relatives use at the table."
+      },
+      "answers": [
+        {
+          "id": "man",
+          "label": "Call me son/nephew",
+          "setsValue": "man",
+          "address": "Relatives address the guest with this family's usual words for a man (son, nephew, and whatever else this house would actually say)."
+        },
+        {
+          "id": "woman",
+          "label": "Call me daughter/niece",
+          "setsValue": "woman",
+          "address": "Relatives address the guest with this family's usual words for a woman (daughter, niece, and whatever else this house would actually say)."
+        },
+        {
+          "id": "guess",
+          "label": "Let them guess",
+          "setsValue": "guess",
+          "address": "Relatives use neutral terms, but may occasionally get it wrong and argue about it playfully — for example, grandma insists you are someone else's son."
+        }
+      ]
+    },
+    {
+      "id": "yearly_gossip",
+      "order": 5,
       "prompt": "What did the family hear about you this year?",
       "sets": "gossip",
       "allowCustom": false,
@@ -157,7 +196,7 @@
     },
     {
       "id": "comfort_food",
-      "order": 5,
+      "order": 6,
       "prompt": "What's your comfort food?",
       "sets": "comfort_food",
       "cultureLeaning": true,
@@ -171,6 +210,7 @@
           "label": "A mountain of rice, and someone will argue about who cooked it",
           "weights": {
             "nigeria": 3,
+            "ghana": 3,
             "tanzania": 3,
             "kenya": 3,
             "india": 3,
@@ -297,6 +337,7 @@
           "weights": {
             "ethiopia": 3,
             "nigeria": 3,
+            "ghana": 3,
             "democratic-republic-of-the-congo": 3,
             "uganda": 3,
             "kenya": 3,
@@ -410,7 +451,7 @@
     },
     {
       "id": "handle_drama",
-      "order": 6,
+      "order": 7,
       "prompt": "How do you handle drama?",
       "sets": "drama_style",
       "cultureLeaning": true,
@@ -449,7 +490,7 @@
             "fiji": 2,
             "samoa": 2,
             "tonga": 2,
-            "ghana": 0,
+            "ghana": 2,
             "tanzania": 1,
             "uganda": 1,
             "ethiopia": 1,
@@ -588,7 +629,7 @@
     },
     {
       "id": "passport_stamp",
-      "order": 7,
+      "order": 8,
       "type": "reveal",
       "prompt": "The officer looks over the form, then the stamp comes down.",
       "playerChooses": false,
@@ -600,14 +641,39 @@
     }
   ],
   "scoring": {
-    "description": "Questions 1–4 set secret, role, age and gossip. They do not add country points. Questions 5 and 6 add the weights on each answer. Custom text is scored with the keyword maps below. Sum country scores, then pick the continent whose countries total the most, then the highest-scoring country on that continent. Ties break at random among the tied options. Every run must land on one of the 60 countries in index.json.",
+    "description": "Questions 1–5 set secret, role, age, address and gossip. They do not add country points. Questions 6 and 7 add the weights on each answer. Custom text is scored with the keyword maps below. Sum country scores, then pick the continent whose countries total the most, then the highest-scoring country on that continent. Ties break at random among the tied options. Every run must land on a country listed in index.json.",
     "characterQuestionsDoNotScore": true,
     "tieBreak": "random_among_tied",
     "customFoodKeywords": [
       {
         "keyword": "jollof",
         "weights": {
-          "nigeria": 5
+          "nigeria": 5,
+          "ghana": 5
+        }
+      },
+      {
+        "keyword": "waakye",
+        "weights": {
+          "ghana": 5
+        }
+      },
+      {
+        "keyword": "kelewele",
+        "weights": {
+          "ghana": 4
+        }
+      },
+      {
+        "keyword": "banku",
+        "weights": {
+          "ghana": 4
+        }
+      },
+      {
+        "keyword": "kenkey",
+        "weights": {
+          "ghana": 3
         }
       },
       {
@@ -728,6 +794,7 @@
         "weights": {
           "democratic-republic-of-the-congo": 3,
           "nigeria": 3,
+          "ghana": 3,
           "uganda": 2
         }
       },
@@ -2469,6 +2536,22 @@
   "tableRules": {
     "freeChat": true,
     "relativesTalkLikePeople": true,
+    "address": {
+      "field": "passport.address",
+      "values": [
+        "man",
+        "woman",
+        "guess",
+        "custom"
+      ],
+      "type": "quick_pick",
+      "changes": "words_only",
+      "passportPhoto": "Always one plain silhouette with a stamp. No gendered art. This pick never changes images.",
+      "man": "Address the guest with this family's usual words for a man (son, nephew, and whatever else this house would actually say).",
+      "woman": "Address the guest with this family's usual words for a woman (daughter, niece, and whatever else this house would actually say).",
+      "guess": "Relatives use neutral terms, but may occasionally get it wrong and argue about it playfully. Example: grandma insists you are someone else's son.",
+      "custom": "Use the guest's typed instruction when addressing them. Store the typed text as passport.addressCustom."
+    },
     "bigMoments": {
       "rule": "Offer 2–3 choices plus 'say something else'.",
       "beats": [
@@ -2491,6 +2574,8 @@
     "continent",
     "role",
     "age",
+    "address",
+    "addressCustom",
     "secret",
     "gossip",
     "comfort_food",

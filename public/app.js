@@ -3,10 +3,22 @@ const $ = (s) => document.querySelector(s);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const params = new URLSearchParams(location.search);
 const FAST = params.has('fast');
-const st = { answers: {}, qIdx: 0, mode: 'chat', busy: false, lastAct: Date.now() };
+const st = { answers: {}, customs: {}, qIdx: 0, mode: 'chat', busy: false, lastAct: Date.now() };
 const COLORS = { uncle: '#8e2a2f', elder: '#7a5a1e', host: '#b0532a', cousin: '#2f6f8f', inlaw: '#6b3f8f', kid: '#2f7a4b', guest: '#d8b46a' };
 const SEAT_POS = { uncle: [50, 4], elder: [13, 30], host: [87, 30], cousin: [10, 72], inlaw: [90, 72], kid: [30, 93], guest: [70, 93] };
 
+function silSVG(kind, w = 100, h = 120) {
+  const c = '#7a6a52', bg = '#c9bc9f';
+  const head = (y = 44, r = 17) => `<circle cx="50" cy="${y}" r="${r}" fill="${c}"/>`;
+  const inner = kind === 'woman'
+    ? `<path d="M29 50c-2-22 8-34 21-34s23 12 21 34c1 10 4 18 8 24H21c4-6 7-14 8-24z" fill="#5f4f3a"/>${head(44, 16)}<path d="M18 120c1-26 15-40 32-40s31 14 32 40z" fill="${c}"/>`
+    : kind === 'man'
+    ? `${head(44, 18)}<path d="M31 40c0-14 8-22 19-22s19 8 19 22c-4-6-10-9-19-9s-15 3-19 9z" fill="#5f4f3a"/><path d="M10 120c2-28 18-42 40-42s38 14 40 42z" fill="${c}"/>`
+    : kind === 'plain'
+    ? `${head(44, 18)}<path d="M12 120c2-28 18-42 38-42s36 14 38 42z" fill="${c}"/><g transform="rotate(-14 74 96)" opacity=".75"><rect x="52" y="84" width="44" height="22" rx="4" fill="none" stroke="#b3261e" stroke-width="2.4"/><text x="74" y="99" text-anchor="middle" font-family="Courier New,monospace" font-size="9" font-weight="700" fill="#b3261e">GUEST</text></g>`
+    : `<circle cx="50" cy="44" r="19" fill="#2a2420"/><path d="M12 120c2-28 18-42 38-42s36 14 38 42z" fill="#2a2420"/><text x="50" y="56" text-anchor="middle" font-family="Georgia,serif" font-size="32" font-weight="700" fill="#d8b46a">?</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="${w}" height="${h}"><rect width="100" height="120" fill="${bg}"/>${inner}</svg>`;
+}
 async function api(path, body) {
   const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
   const j = await r.json();
@@ -30,10 +42,19 @@ function loading(on, text) { $('#loading').classList.toggle('hidden', !on); if (
 
 // ---------------- cover ----------------
 const prev = JSON.parse(localStorage.getItem('ttne-prev') || 'null');
-if (prev) { $('#guest-name').value = prev.name; $('#returning').textContent = `Welcome back, ${prev.name}. The ${prev.country} table still talks about you.`; }
+st.guestId = localStorage.getItem('ttne-guest') || null;
+if (prev) $('#guest-name').value = prev.name;
+if (st.guestId) api('/api/guest?id=' + encodeURIComponent(st.guestId)).then((g) => {
+  if (!g.known || !g.last) return;
+  $('#btn-return').textContent = `Return to your family in ${g.last.country}`;
+  $('#btn-return').classList.remove('hidden');
+  $('#returning').textContent = `Welcome back, ${g.name}. The ${g.last.country} table still talks about you.`;
+}).catch(() => {});
+$('#btn-return').onclick = () => doReturn();
 $('#btn-start').onclick = async () => {
   st.name = $('#guest-name').value.trim() || 'Guest';
   st.air = await api('/api/airport');
+  st.answers = {}; st.customs = {};
   st.qs = [...st.air.questions, { id: 'continent', prompt: 'Last one. Which way is your heart pointing tonight?', note: 'The stamp only comes down at the end. Point it, or let it decide.', continent: true }];
   st.qIdx = 0;
   $('#stamps-row').innerHTML = st.qs.map((_, i) => `<span class="mini" id="mini${i}">${i + 1}</span>`).join('');
@@ -54,14 +75,17 @@ async function renderQ(first) {
   $('#q-note').textContent = q.note || '';
   $('#q-custom').classList.add('hidden');
   const box = $('#q-answers');
-  box.className = q.continent ? 'answers cont-grid' : 'answers';
-  if (q.continent) {
+  box.className = q.continent ? 'answers cont-grid' : q.photo ? 'answers photo-grid' : 'answers';
+  if (q.photo) {
+    box.innerHTML = q.answers.map((a, i) => `<button class="answer" data-v="${a.id}" style="animation-delay:${i * 60}ms">${silSVG(a.silhouette)}<span>${esc(a.label)}</span></button>`).join('') +
+      (q.allowCustom ? `<button class="answer custom-btn" data-custom="1" style="grid-column:span 3"><span class="tick">✎</span>${esc(q.customLabel || 'Say something else')}</button>` : '');
+  } else if (q.continent) {
     const sub = { Africa: '10 tables', Asia: '10 tables', Europe: '10 tables', 'North America': '10 tables', 'South America': '10 tables', Oceania: '10 tables' };
     box.innerHTML = st.air.continents.map((c, i) => `<button class="answer" data-v="${esc(c)}" style="animation-delay:${i * 40}ms"><b>${esc(c)}</b><small>${sub[c]}</small></button>`).join('') +
       `<button class="answer wide" data-v="" style="animation-delay:260ms"><b>Let the stamp decide</b><small>your answers point somewhere</small></button>`;
   } else {
     box.innerHTML = q.answers.map((a, i) => `<button class="answer" data-v="${a.id}" style="animation-delay:${i * 45}ms"><span class="tick"></span>${esc(a.label)}</button>`).join('') +
-      (q.allowCustom ? `<button class="answer custom-btn" data-custom="1" style="animation-delay:${q.answers.length * 45}ms"><span class="tick">✎</span>Say something else</button>` : '');
+      (q.allowCustom ? `<button class="answer custom-btn" data-custom="1" style="animation-delay:${q.answers.length * 45}ms"><span class="tick">✎</span>${esc(q.customLabel || 'Say something else')}</button>` : '');
   }
   box.querySelectorAll('.answer').forEach((b) => b.onclick = () => pick(b, q));
   const line = first ? `${st.air.officer.intro}` : ['Noted.', 'Hm. That tracks.', 'I have seen worse. Not often.', 'The family will love that. Or not.', 'Writing that down in pen.', 'Interesting choice for this time of year.'][st.qIdx % 6];
@@ -71,7 +95,7 @@ async function pick(btn, q) {
   if (btn.dataset.custom) {
     $('#q-custom').classList.remove('hidden');
     const inp = $('#q-custom-input'); inp.placeholder = q.customPrompt || 'Type it'; inp.focus();
-    $('#q-custom').onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; if (q.id === 'comfort_food') st.customFood = v; else st.customDrama = v; inp.value = ''; advance(btn); };
+    $('#q-custom').onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; st.customs[q.id] = v; inp.value = ''; advance(btn); };
     return;
   }
   if (q.continent) st.continent = btn.dataset.v || null; else st.answers[q.id] = btn.dataset.v;
@@ -88,17 +112,29 @@ async function advance(btn) {
 
 // ---------------- passport stamp ----------------
 async function doStamp() {
-  const body = { name: st.name, answers: st.answers, customFood: st.customFood, customDrama: st.customDrama, continent: st.continent };
+  const body = { name: st.name, answers: st.answers, customs: st.customs, continent: st.continent, guestId: st.guestId };
   if (params.get('country')) body.forceCountry = params.get('country');
   const r = await api('/api/stamp', body);
-  st.sid = r.sid; st.passport = r.passport;
+  st.sid = r.sid; st.passport = r.passport; st.guestId = r.guestId; localStorage.setItem('ttne-guest', r.guestId);
+  await fillPassport(r.passport, { stampLine: r.stampLine });
+}
+async function doReturn() {
+  const r = await api('/api/return', { guestId: st.guestId });
+  st.sid = r.sid; st.passport = r.passport; st.name = r.name || st.name || 'Guest';
+  st.done = false;
+  const n = r.returning.visits + 1;
+  await fillPassport(r.passport, { reentry: n, since: r.since, stampLine: `Back again. Visit number ${n}. The family has not stopped talking since you left — last time the uncle wrote: "${r.returning.lastVerdict}"` });
+}
+async function fillPassport(p, opt) {
   show('#s-stamp');
-  const p = r.passport;
+  $('#pp-photo').innerHTML = silSVG(p.photo || 'plain') + '<span class="mono">HOLDER</span>';
+  $('#since').classList.add('hidden');
+  $('#st-bottom').textContent = opt.reentry ? `RE-ENTRY · VISIT ${opt.reentry}` : 'ADMITTED · DINNER ONLY';
   $('#pp-no').textContent = p.number;
   $('#btn-door').classList.add('hidden');
   $('#big-stamp').classList.remove('slam'); document.querySelectorAll('.ink-dot').forEach((d) => d.remove());
   $('#stamp-line').textContent = '';
-  for (const [id, v] of [['#pp-name', st.name], ['#pp-role', p.role], ['#pp-age', p.age], ['#pp-secret', p.secret], ['#pp-gossip', p.gossip]]) await typeInto($(id), v, 18);
+  for (const [id, v] of [['#pp-name', st.name], ['#pp-sex', p.genderLabel || '?'], ['#pp-role', p.role], ['#pp-age', p.age], ['#pp-secret', p.secret], ['#pp-gossip', p.gossip]]) await typeInto($(id), v, 18);
   const code = p.country.slice(0, 3).toUpperCase();
   $('#pp-mrz').textContent = `P<${code}<<${st.name.toUpperCase().replace(/\W/g, '<')}<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<`.slice(0, 36) + '\n' + `${p.number}<${code}<<DINNER<ONLY<<<<<<<<<<<<<<<<<<<<<<`.slice(0, 36);
   await sleep(FAST ? 0 : 500);
@@ -111,7 +147,11 @@ async function doStamp() {
   const zone = $('.stamp-zone');
   for (let i = 0; i < 7; i++) { const d = document.createElement('i'); d.className = 'ink-dot'; const sz = 3 + Math.random() * 7; Object.assign(d.style, { width: sz + 'px', height: sz + 'px', left: 25 + Math.random() * 50 + '%', top: 10 + Math.random() * 80 + '%' }); zone.appendChild(d); }
   await sleep(FAST ? 0 : 800);
-  await typeInto($('#stamp-line'), r.stampLine, 14);
+  await typeInto($('#stamp-line'), opt.stampLine, 14);
+  if (opt.since?.length) {
+    $('#since').innerHTML = `<b>WHILE YOU WERE AWAY</b>` + opt.since.slice(-4).map((e) => `<p>· ${esc(e.text)}</p>`).join('');
+    $('#since').classList.remove('hidden');
+  }
   $('#btn-door').classList.remove('hidden');
 }
 $('#btn-door').onclick = async () => {
@@ -120,15 +160,28 @@ $('#btn-door').onclick = async () => {
     const r = await api('/api/begin', { sid: st.sid });
     st.table = r.table;
     loading(false);
+    await meetFamily(r);
     show('#s-dinner');
     buildRoom(r);
     await addNarr(r.narration);
-    if (r.ledger.happenings?.length) await addNarr(`While nobody was visiting: ${r.ledger.happenings[0]}`, 'event');
+    for (const h of r.ledger.happenings || []) await addNarr(`${r.returning ? 'Since you left' : 'While nobody was visiting'}: ${h}`, 'event');
     await playLines(r.lines);
     await enterBeat(r.beat);
     armIdle();
   } catch (e) { loading(true, 'The door is stuck. ' + e.message); setTimeout(() => loading(false), 2500); }
 };
+
+function meetFamily(r) {
+  const t = r.table;
+  $('#meet-holiday').textContent = `${(t.holiday.localName || t.holiday.name).toUpperCase()} · ${t.name.toUpperCase()}`;
+  $('#meet-title').textContent = r.returning ? 'They remember you.' : 'Meet the family';
+  $('#meet-list').innerHTML = ['uncle', ...t.seats].map((id, i) => {
+    const p = t.cast[id]; const nm = p.name.replace(/\s*\(.*?\)/, '');
+    return `<div class="member" style="--clr:${COLORS[id]};animation-delay:${i * 70}ms"><div class="av">${esc(initials(nm))}</div><div><b>${esc(nm)}</b><small>${esc(p.title)}${p.age ? ' · ' + p.age : ''}</small><p>${esc(p.intro || '')}</p></div></div>`;
+  }).join('');
+  $('#meet').classList.remove('hidden');
+  return new Promise((res) => { $('#btn-seat').onclick = () => { $('#meet').classList.add('hidden'); res(); }; });
+}
 
 // ---------------- dinner ----------------
 function buildRoom(r) {
@@ -256,9 +309,11 @@ async function finish() {
   await drawCard(f);
   const fatePhrase = { good: 'claimed me as family', bad: 'put me on dish duty forever', strange: 'did something I cannot explain' }[f.fate];
   $('#btn-share').href = `https://x.com/intent/post?text=${encodeURIComponent(`I got stamped into a ${f.passport.country} ${f.table.holiday.name} dinner and the family ${fatePhrase}. Guest #${f.guestNumber} at a table that never ends. Built on @flydotio Sprites #Hacksgiving`)}`;
+  $('#ledger-list').innerHTML = (f.timeline || []).slice().reverse().map((e) => `<div class="tl"><i>${new Date(e.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })} · ${e.kind === 'guest' ? 'GUEST' : 'AT THE TABLE'}</i>${esc(e.text)}</div>`).join('');
   const led = await api('/api/ledger');
-  $('#ledger-list').innerHTML = led.tables.map((t) => `<div class="ledger-entry"><b>${esc(t.country)}</b>${t.guests.slice(0, 4).map((g) => `<br>· ${esc(g.name)}, ${esc(g.role)} — <i>${esc(g.stamp || g.fate)}</i>: ${esc(g.gossipForNextGuest || '')}`).join('')}${t.happenings[0] ? `<br><span class="dim">Since then: ${esc(t.happenings[0].text)}</span>` : ''}</div>`).join('') || '<p class="dim">Empty. You are the first.</p>';
+  $('#world-list').innerHTML = led.tables.map((t) => `<div class="ledger-entry"><b>${esc(t.country)}</b>${t.guests.slice(0, 4).map((g) => `<br>· ${esc(g.name)}, ${esc(g.role)} — <i>${esc(g.stamp || g.fate)}</i>: ${esc(g.gossipForNextGuest || '')}`).join('')}${t.happenings[0] ? `<br><span class="dim">Since then: ${esc(t.happenings[0].text)}</span>` : ''}</div>`).join('') || '<p class="dim">Empty. You are the first.</p>';
 }
+$('#btn-back').onclick = () => doReturn();
 $('#btn-again').onclick = () => { location.href = location.pathname + location.search; };
 
 function wrap(ctx, text, x, y, maxW, lh, maxLines = 4) {
@@ -292,9 +347,9 @@ async function drawCard(f) {
   x.textAlign = 'right'; x.fillText(`No. ${p.number}`, W - 64, 78); x.textAlign = 'left';
   x.strokeStyle = 'rgba(29,26,22,0.25)'; x.setLineDash([6, 6]); x.beginPath(); x.moveTo(64, 96); x.lineTo(W - 64, 96); x.stroke(); x.setLineDash([]);
   // photo
-  x.fillStyle = '#cfc2a5'; roundRect(x, 64, 122, 200, 250, 12); x.fill();
-  x.fillStyle = 'rgba(90,74,54,0.55)'; x.beginPath(); x.arc(164, 210, 44, 0, Math.PI * 2); x.fill();
-  x.beginPath(); x.ellipse(164, 372, 84, 96, 0, Math.PI, 0); x.fill();
+  const img = new Image(); img.src = 'data:image/svg+xml,' + encodeURIComponent(silSVG(p.photo || 'plain', 200, 240));
+  await img.decode().catch(() => {});
+  x.save(); roundRect(x, 64, 122, 200, 250, 12); x.clip(); x.fillStyle = '#c9bc9f'; x.fillRect(64, 122, 200, 250); x.drawImage(img, 64, 130, 200, 240); x.restore();
   x.fillStyle = '#5a4a36'; x.font = '16px "Special Elite"'; x.fillText(`GUEST #${f.guestNumber} AT THIS TABLE`, 64, 402);
   // fields
   const field = (label, val, y, size = 28) => { x.fillStyle = '#7a6650'; x.font = '15px "Special Elite"'; x.fillText(label.toUpperCase(), 300, y); x.fillStyle = '#1d1a16'; x.font = `600 ${size}px Inter`; x.fillText(val, 300, y + size + 4); };

@@ -20,6 +20,9 @@ data/tables/       AI-generated sheets for countries without a hand-written one 
 scripts/           sync-content.sh, sprite-setup.sh, shots.js (headless playthrough + screenshots)
 ```
 
+* **Address step:** read from `airport.json` (`sets: "address"`): son/nephew, daughter/niece, "let them guess" or your own words. Relatives' kin words follow it. "Let them guess" means they use neutral words and sometimes argue about it. The passport photo is one plain silhouette unless the sheet sets `passportPhoto.genderedArt: true` or `type: "photo"`, which switches to man/woman/mystery silhouettes. If the sheet has no such step, a fallback photo step is added first.
+* **Returning visitors:** the browser keeps a guest ID, and the server keeps `data/guests/<id>.json` (interview answers plus every visit). "Return to your family" re-enters the same table with the same passport. The family recognises you and brings up what you did last time, and anything that happened since you left is shown. This survives server restarts, since it's all on disk.
+* **Family timeline:** every guest and offstage happening for a table, shown on the ending screen (`GET /api/timeline?slug=`).
 * **Airport scoring** follows `airport.json`. Questions 5–6 and any typed answers add country weights. If you pick a continent, the best-scoring country in it wins. "Let the stamp decide" picks the best continent first. Ties break at random. `index.json` is re-read on every stamp, so new countries and tiers (demo/polished/light) show up without a restart.
 * **Countries without a sheet** get one generated from `template.json` the first time someone lands there. It's saved to `data/tables/` so that family stays the same forever.
 * **Director loop:** each turn makes one LLM call with the culture card, your passport, the ledger, the current moment and any twist. It returns 1–3 short lines from the people best placed to answer, plus a mood score. The mood adds up and pushes the final fate.

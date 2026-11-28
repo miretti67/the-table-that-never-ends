@@ -184,3 +184,30 @@ body{display:flex;justify-content:center}
 .plate-spin::after{content:"";position:absolute;left:50%;top:-12px;width:4px;height:22px;background:#c9c0ae;border-radius:2px;transform-origin:50% 54px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* photo pick + silhouettes */
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photo-grid .answer{flex-direction:column;justify-content:flex-end;padding:8px 6px 10px;gap:6px;text-align:center;font-size:13px}
+.photo-grid .answer svg{width:100%;height:auto;border-radius:8px;background:linear-gradient(180deg,#d8cdb4,#c4b69a)}
+.photo-grid .answer.picked svg{outline:3px solid var(--red);animation:flash .5s}
+@keyframes flash{0%{filter:brightness(3)}100%{filter:none}}
+.pp-photo{position:relative}
+.pp-photo svg{position:absolute;inset:0;width:100%;height:100%}
+.pp-photo .mono{position:relative;z-index:1}
+.btn.ghost-gold{background:transparent;color:var(--gold);border:1px solid #d8b46a66;margin-top:10px;width:100%}
+.since{margin-top:12px;border-top:1px dashed #1d1a1640;padding-top:10px;font:14px/1.5 var(--sans);color:#3b3125}
+.since b{font:12px var(--mono);letter-spacing:.1em;color:var(--red);display:block;margin-bottom:4px}
+.since p{margin:6px 0}
+/* meet the family */
+.meet{position:absolute;inset:0;z-index:9;background:#0b0505d9;display:flex;align-items:flex-end;animation:fadeIn .3s both}
+.meet-card{background:linear-gradient(180deg,var(--paper),var(--paper2));border-radius:20px 20px 0 0;padding:18px 16px 20px;width:100%;max-height:92dvh;overflow-y:auto;animation:sheetUp .45s cubic-bezier(.2,1,.3,1) both}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+.meet-card h2{font:800 25px var(--serif);margin:4px 0 10px}
+.member{display:flex;gap:10px;padding:9px 0;border-top:1px dashed #1d1a1630;animation:dealIn .4s both}
+.member .av{width:34px;height:34px;border-radius:50%;background:var(--clr);color:#fff;display:grid;place-items:center;font:700 13px var(--serif);flex:none}
+.member b{font:700 15px var(--serif)}
+.member small{font:11px var(--mono);color:#7a6650;display:block}
+.member p{font-size:13px;line-height:1.35;color:#3b3125;margin-top:2px}
+.meet-card .btn{width:100%;margin-top:12px}
+.tl{border-top:1px dashed #ffffff22;padding:7px 0;font-size:13px;line-height:1.4}
+.tl i{font:11px var(--mono);color:var(--gold);font-style:normal;display:block}

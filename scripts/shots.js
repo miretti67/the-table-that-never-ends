@@ -5,24 +5,55 @@ const fs = require('fs');
 const BASE = process.argv[2] || 'http://localhost:8080';
 const OUT = __dirname + '/../shots';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function returnVisit(page, browser) {
+  await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
+  await page.waitForSelector('#btn-return:not(.hidden)', { timeout: 10000 });
+  await sleep(500);
+  await page.screenshot({ path: `${OUT}/09-return-cover.png` });
+  await page.click('#btn-return');
+  await page.waitForSelector('#btn-door:not(.hidden)', { timeout: 60000 });
+  await sleep(500);
+  await page.screenshot({ path: `${OUT}/10-return-passport.png` });
+  await page.click('#btn-door');
+  await page.waitForSelector('#meet:not(.hidden) #btn-seat', { visible: true, timeout: 90000 });
+  await sleep(900); await page.click('#btn-seat');
+  await page.waitForSelector('#choices .choice', { visible: true, timeout: 90000 });
+  await sleep(800);
+  await page.screenshot({ path: `${OUT}/11-return-dinner.png` });
+  const chat = await page.evaluate(() => [...document.querySelectorAll('#chat .msg')].map((m) => m.innerText.replace(/\n/g, ': ')).join('\n'));
+  fs.writeFileSync(`${OUT}/transcript-return.txt`, chat);
+  console.log('return done');
+  await browser.close();
+}
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+  const PART = process.env.PART || 'first'; // first = new guest playthrough; return = come back (run after a server restart)
+  const PROFILE = '/tmp/ttne-shots-profile';
+  if (PART === 'first') fs.rmSync(PROFILE, { recursive: true, force: true });
+  const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'], userDataDir: PROFILE });
   const page = await browser.newPage();
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   page.on('console', (m) => m.type() === 'error' && console.log('console:', m.text()));
-  await page.evaluateOnNewDocument(() => localStorage.clear());
+  if (PART === 'return') return returnVisit(page, browser);
   await page.goto(`${BASE}/?country=nigeria`, { waitUntil: 'networkidle0' });
   await page.type('#guest-name', process.env.SHOT_NAME || 'Elijah');
   await sleep(600);
   await page.screenshot({ path: `${OUT}/01-cover.png` });
   await page.click('#btn-start');
-  const picks = ['live_chicken', 'black_sheep', 'young_adult', 'went_viral', null, 'laugh_it_off', 'Africa'];
+  const qids = await page.evaluate(() => fetch('/api/airport').then((r) => r.json()).then((d) => d.questions.map((q) => q.id)));
+  const byId = { photo: 'PHOTO', carry_on: 'live_chicken', family_role: 'black_sheep', age_felt: 'young_adult', address: process.env.ADDRESS || 'man', yearly_gossip: 'went_viral', comfort_food: null, handle_drama: 'laugh_it_off' };
+  const picks = [...qids.map((id) => (id in byId ? byId[id] : 'FIRST')), 'Africa'];
   for (let i = 0; i < picks.length; i++) {
     await page.waitForFunction((n) => document.querySelector('#q-count').textContent.startsWith(n + ' '), {}, i + 1);
     await sleep(i === 0 ? 2600 : 900);
-    if (i === 0 || i === 4) await page.screenshot({ path: `${OUT}/02-airport${i === 4 ? '-custom' : ''}.png` });
-    if (picks[i] === null) {
+    if (i === 0) await page.screenshot({ path: `${OUT}/02-airport.png` });
+    if (qids[i] === 'address' || qids[i] === 'photo') await page.screenshot({ path: `${OUT}/02b-airport-address.png` });
+    if (picks[i] === 'PHOTO') {
+      const tiles = await page.$$('.photo-grid .answer:not(.custom-btn)');
+      await tiles[Number(process.env.PHOTO || 0)].click();
+    } else if (picks[i] === 'FIRST') {
+      await page.click('#q-answers .answer');
+    } else if (picks[i] === null) {
       await page.click('.answer.custom-btn');
       await page.type('#q-custom-input', 'Party jollof with the burnt bottom bit');
       await sleep(300);
@@ -36,6 +67,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await sleep(500);
   await page.screenshot({ path: `${OUT}/03-passport-stamp.png` });
   await page.click('#btn-door');
+  await page.waitForSelector('#meet:not(.hidden) #btn-seat', { visible: true, timeout: 90000 });
+  await sleep(1200);
+  await page.screenshot({ path: `${OUT}/03b-meet-the-family.png` });
+  await page.click('#btn-seat');
   await page.waitForSelector('#choices .choice', { visible: true, timeout: 90000 });
   await sleep(800);
   await page.screenshot({ path: `${OUT}/04-dinner-arrival.png` });

@@ -22,13 +22,14 @@
       </div>
       <p class="cover-kicker">HOLIDAY ARRIVALS · TERMINAL ∞</p>
       <h1 class="cover-title">The Table<br>That Never Ends</h1>
-      <p class="cover-sub">A family is waiting on the other side of this door.<br>They have already heard something about you.</p>
+      <p class="cover-sub">You've been invited to a family dinner somewhere in the world.<br><br>There's just one problem. They don't know you. By the end of tonight, they might know more about you than you do.</p>
       <p class="cover-stats" id="cover-stats" style="white-space:pre-line"></p>
       <label class="cover-field">
         <span>Name as it will appear in the ledger</span>
         <input id="guest-name" maxlength="24" autocomplete="given-name" placeholder="Your name">
       </label>
-      <button id="btn-start" class="btn gold">Approach the booth</button>
+      <button id="btn-start" class="btn gold">Get your passport</button>
+      <button id="btn-return" class="btn ghost-gold hidden">Return to your family</button>
       <p class="cover-foot" id="returning"></p>
     </div>
   </section>
@@ -57,9 +58,10 @@
     <div class="page paper datapage" id="datapage">
       <header class="page-head"><span class="mono">PASSPORT · PASSEPORT · PASAPORTE</span><span class="mono" id="pp-no"></span></header>
       <div class="pp-grid">
-        <div class="pp-photo"><div class="silhouette"></div><span class="mono">HOLDER</span></div>
+        <div class="pp-photo" id="pp-photo"><span class="mono">HOLDER</span></div>
         <dl class="pp-fields">
           <dt>Surname / Given name</dt><dd id="pp-name"></dd>
+          <dt>Address as</dt><dd id="pp-sex"></dd>
           <dt>Role at table</dt><dd id="pp-role"></dd>
           <dt>Feels like</dt><dd id="pp-age"></dd>
           <dt>Carry-on</dt><dd id="pp-secret"></dd>
@@ -71,10 +73,11 @@
         <div class="ink-stamp" id="big-stamp">
           <span class="st-top" id="st-continent"></span>
           <span class="st-country" id="st-country"></span>
-          <span class="st-bottom">ADMITTED · DINNER ONLY</span>
+          <span class="st-bottom" id="st-bottom">ADMITTED · DINNER ONLY</span>
         </div>
       </div>
       <p class="officer-after typed" id="stamp-line"></p>
+      <div class="since hidden" id="since"></div>
       <button id="btn-door" class="btn dark hidden">Walk through the door →</button>
     </div>
   </section>
@@ -110,6 +113,16 @@
     </div>
   </section>
 
+  <!-- 4b. meet the family -->
+  <div id="meet" class="meet hidden">
+    <div class="meet-card">
+      <p class="mono dim">THE FAMILY · <span id="meet-holiday"></span></p>
+      <h2 id="meet-title">Meet the family</h2>
+      <div id="meet-list"></div>
+      <button class="btn gold" id="btn-seat">Take your seat</button>
+    </div>
+  </div>
+
   <!-- 5. ending -->
   <section id="s-end" class="screen">
     <div class="end">
@@ -120,9 +133,11 @@
       <div class="end-actions">
         <a class="btn gold" id="btn-download" download="table-that-never-ends.png">Save passport page</a>
         <a class="btn ghost" id="btn-share" target="_blank" rel="noopener">Share on X</a>
+        <button class="btn ghost" id="btn-back">Come back to this family</button>
         <button class="btn ghost" id="btn-again">Take another flight</button>
       </div>
-      <details class="ledger-view" id="ledger-view"><summary>Open the uncle's ledger</summary><div id="ledger-list"></div></details>
+      <details class="ledger-view" id="ledger-view" open><summary>Family timeline</summary><div id="ledger-list"></div></details>
+      <details class="ledger-view"><summary>The uncle's ledger, all tables</summary><div id="world-list"></div></details>
     </div>
   </section>
 

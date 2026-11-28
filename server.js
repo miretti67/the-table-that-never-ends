@@ -67,6 +67,17 @@ function crossTableGossip(slug) {
   return { country: COUNTRIES[l.slug]?.name || l.slug, guest: g.name, fate: g.fate, gossip: g.gossipForNextGuest };
 }
 
+// ---------- guests (returning visitors) ----------
+fs.mkdirSync(path.join(DATA_DIR, 'guests'), { recursive: true });
+const guestPath = (id) => path.join(DATA_DIR, 'guests', `${id}.json`);
+const getGuest = (id) => (/^[\w-]{6,40}$/.test(id || '') ? readJson(guestPath(id)) : null);
+function saveGuest(id, fn) { const g = fn(getGuest(id) || { visits: [] }); fs.writeFileSync(guestPath(id), JSON.stringify(g, null, 2)); return g; }
+function timeline(slug, limit = 30) {
+  const l = getLedger(slug);
+  return [...l.guests.map((g) => ({ kind: 'guest', at: g.at, text: `${g.name} (${g.role}) came to dinner. ${g.verdict}`, fate: g.fate, stamp: g.stamp })),
+    ...l.happenings.map((h) => ({ kind: 'happening', at: h.at, text: h.text }))].sort((a, b) => a.at.localeCompare(b.at)).slice(-limit);
+}
+
 // ---------- airport scoring ----------
 function scoreCountries(answers, customFood, customDrama) {
   const scores = {};
@@ -161,7 +172,8 @@ function normaliseTable(t, c) {
 const SPEAKERS = ['uncle', 'elder', 'host', 'cousin', 'inlaw', 'kid'];
 function cast(table) {
   const c = { uncle: { name: table.weirdUncle.honorific || table.weirdUncle.localName, title: 'The Weird Uncle (host of every table)' } };
-  for (const r of table.familyRoles) c[r.id] = { name: r.suggestedName, title: r.title, age: r.age };
+  for (const r of table.familyRoles) c[r.id] = { name: r.suggestedName, title: r.title, age: r.age, intro: clip(r.persona, 120) };
+  c.uncle.intro = clip(table.weirdUncle.howHeShowsUp, 120);
   return c;
 }
 const clip = (s, n) => (s && s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s || '');
@@ -183,14 +195,17 @@ FILTER: ${clip(t.llmNotes.contentFilter, 300)}`;
 }
 function passportCard(s) {
   const p = s.passport;
-  return `THE GUEST: "${s.name}". Role: ${p.roleText}. Feels like (a vibe, not a number; never state an age): ${p.ageText}. Carry-on secret (only revealed in the secret beat or if they bring it up): ${p.secretText}. Family gossip this year: ${p.gossipText}${p.gossipHook ? ` (${clip(p.gossipHook, 200)})` : ''}. Comfort food: ${p.comfort}. Handles drama by: ${p.drama}.`;
+  return `THE GUEST: "${s.name}". Role: ${p.roleText}. Feels like (a vibe, not a number; never state an age): ${p.ageText}. Carry-on secret (only revealed in the secret beat or if they bring it up): ${p.secretText}. Family gossip this year: ${p.gossipText}${p.gossipHook ? ` (${clip(p.gossipHook, 200)})` : ''}. Comfort food: ${p.comfort}. Handles drama by: ${p.drama}.
+HOW TO ADDRESS THE GUEST: ${p.addressText ? p.addressText + ' ' : ''}${ADDRESS[p.gender] || ADDRESS.mystery}`;
 }
 function memoryCard(s) {
   const l = getLedger(s.slug);
   const prev = l.guests.slice(-3).map((g) => `${g.name} (${g.role}) — ended "${g.fate}": ${g.gossipForNextGuest || g.verdict}`).join('; ');
   const hap = l.happenings.slice(-2).map((h) => h.text).join(' ');
   const x = s.cross;
-  return `LEDGER (this table remembers): ${prev || 'This guest is the first one in a long while; the chair has waited.'}${hap ? `\nSINCE THE LAST GUEST LEFT: ${hap}` : ''}${x ? `\nOTHER TABLES: the uncle was recently at the ${x.country} table, where a guest called ${x.guest} ended "${x.fate}". He may mention it, unexplained.` : ''}`;
+  const r = s.returning;
+  const back = r ? `\nTHIS GUEST HAS BEEN HERE BEFORE (${r.visits} visit${r.visits > 1 ? 's' : ''}). Last time the uncle stamped them "${r.lastStamp}" (${r.lastFate}): ${r.lastVerdict} The family remembers them personally — the elder especially. Bring up what they did last time and what changed since.` : '';
+  return `LEDGER (this table remembers): ${prev || 'This guest is the first one in a long while; the chair has waited.'}${hap ? `\nSINCE THE LAST GUEST LEFT: ${hap}` : ''}${x ? `\nOTHER TABLES: the uncle was recently at the ${x.country} table, where a guest called ${x.guest} ended "${x.fate}". He may mention it, unexplained.` : ''}${back}`;
 }
 function rules(table) {
   return `You are the hidden director of this dinner. The Weird Uncle runs the night: you decide who at the table speaks next, and write only what they say.
@@ -245,8 +260,45 @@ function mockLines(s) {
 // ---------- sessions ----------
 const sessions = new Map();
 const newId = () => crypto.randomBytes(9).toString('base64url');
+// Airport questions in airport.json flow order. The passport-photo / gender step comes from
+// airport.json when pinecone's version is there; otherwise we inject a fallback as step 1.
+const FALLBACK_PHOTO = {
+  id: 'photo', sets: 'gender', type: 'photo', prompt: 'Photo for the passport. Stand still.', officerNote: 'The family will go by the photo. Choose the one that is you.',
+  allowCustom: false,
+  answers: [
+    { id: 'man', label: 'Man', silhouette: 'man', gender: 'man' },
+    { id: 'woman', label: 'Woman', silhouette: 'woman', gender: 'woman' },
+    { id: 'mystery', label: 'Mystery shadow', silhouette: 'mystery', gender: 'mystery' },
+  ],
+};
+// pinecone's sheet calls this step `address` (sets: "address"); older/other versions may call it photo/gender.
+const isPhotoQ = (q) => q && (['gender', 'address'].includes(q.sets) || q.type === 'photo' || /photo|gender|address/i.test(q.id));
+// Gendered silhouettes only when the sheet asks for them; pinecone's current sheet says one plain silhouette for everyone.
+const genderedArt = (q) => !!q && (q.type === 'photo' || q.passportPhoto?.genderedArt === true);
+function airportQuestions() {
+  const a = readJson(path.join(CONTENT_DIR, 'airport.json')) || airport;
+  let qs = (a.questions || []).filter((q) => Array.isArray(q.answers) && q.answers.length);
+  const flow = a.flow || [];
+  qs.sort((x, y) => ((flow.indexOf(x.id) + 1 || 99) - (flow.indexOf(y.id) + 1 || 99)) || (x.order || 0) - (y.order || 0));
+  if (!qs.some(isPhotoQ)) qs = [FALLBACK_PHOTO, ...qs];
+  return { a, qs };
+}
+// man | woman | mystery, from whatever shape the photo answer has
+function genderOf(ans, custom) {
+  if (custom) return /\b(wom[ae]n|female|girl|she|lady|her)\b/i.test(custom) ? 'woman' : /\b(m[ae]n|male|boy|he|him|guy)\b/i.test(custom) ? 'man' : 'mystery';
+  if (!ans) return 'mystery';
+  const t = [ans.silhouette, ans.gender, ans.setsValue, ans.id, ans.label].filter(Boolean).join(' ').toLowerCase();
+  if (/wom[ae]n|female|girl|\bshe\b|daughter|niece/.test(t)) return 'woman';
+  if (/\bm[ae]n\b|male|\bboy\b|\bhe\b|\bson\b|nephew/.test(t)) return 'man';
+  return 'mystery';
+}
+const ADDRESS = {
+  man: 'The guest is a man (he/him). Relatives use male kin words for him: nephew, son, son-in-law, brother, "my brother", "my son", "young man" — in the table\'s own language where natural.',
+  woman: 'The guest is a woman (she/her). Relatives use female kin words for her: niece, daughter, daughter-in-law, sister, "my sister", "my daughter", "young lady" — in the table\'s own language where natural.',
+  mystery: 'The guest\'s passport photo is a mystery shadow. Relatives are not sure if the guest is a man or a woman and may guess differently or bicker about it (warmly, never crudely, never mocking). Until the guest says, use neutral words: "my dear", "my child", "this one", cousin, in-law, they/them.',
+};
 function answerText(qid, aid) {
-  const q = airport.questions.find((x) => x.id === qid);
+  const q = airportQuestions().qs.find((x) => x.id === qid);
   const a = q?.answers.find((x) => x.id === aid);
   return a ? { label: a.label, long: a[q.sets] || a.label } : { label: aid || '—', long: aid || '' };
 }
@@ -277,28 +329,66 @@ function beatPayload(s) {
 
 // ---------- API ----------
 const api = {
-  'GET /api/airport': () => ({ officer: airport.officer, setting: airport.setting, questions: airport.questions.filter((q) => q.answers).map((q) => ({ id: q.id, prompt: q.prompt, note: q.officerNote, allowCustom: !!q.allowCustom, customPrompt: q.customPrompt, answers: q.answers.map((a) => ({ id: a.id, label: a.label })) })), continents: Object.keys(WORLD) }),
+  'GET /api/airport': () => {
+    const { a, qs } = airportQuestions();
+    return { officer: a.officer, setting: a.setting, continents: Object.keys(WORLD),
+      questions: qs.map((q) => ({ id: q.id, prompt: q.prompt, note: q.officerNote, photo: isPhotoQ(q) && genderedArt(q), allowCustom: !!q.allowCustom, customLabel: q.customLabel, customPrompt: q.customPrompt,
+        answers: q.answers.map((x) => ({ id: x.id, label: x.label, silhouette: isPhotoQ(q) && genderedArt(q) ? genderOf(x) : undefined })) })) };
+  },
 
   'POST /api/stamp': async (b) => {
     refreshWorld();
     const answers = b.answers || {};
+    const customs = { ...(b.customs || {}) };
+    if (b.customFood) customs.comfort_food = b.customFood;
+    if (b.customDrama) customs.handle_drama = b.customDrama;
     const name = clip(String(b.name || 'Guest').replace(/[<>]/g, '').trim() || 'Guest', 24);
     let slug = COUNTRIES[b.forceCountry] ? b.forceCountry : null;
-    const scores = scoreCountries(answers, b.customFood, b.customDrama);
+    const scores = scoreCountries(answers, customs.comfort_food, customs.handle_drama);
     if (!slug) slug = pickCountry(scores, b.continent);
     const c = COUNTRIES[slug];
     const sec = answerText('carry_on', answers.carry_on), role = answerText('family_role', answers.family_role), age = answerText('age_felt', answers.age_felt), gos = answerText('yearly_gossip', answers.yearly_gossip);
-    const comfort = b.customFood || answerText('comfort_food', answers.comfort_food).label;
-    const drama = b.customDrama || answerText('handle_drama', answers.handle_drama).label;
+    const comfort = customs.comfort_food || answerText('comfort_food', answers.comfort_food).label;
+    const drama = customs.handle_drama || answerText('handle_drama', answers.handle_drama).label;
+    const photoQ = airportQuestions().qs.find(isPhotoQ);
+    const photoAns = photoQ?.answers.find((x) => x.id === answers[photoQ.id]);
+    const gender = genderOf(photoAns, customs[photoQ?.id]);
+    const gendered = genderedArt(photoQ);
+    const genderLabel = customs[photoQ?.id] || (gendered ? { man: 'M', woman: 'F', mystery: '?' }[gender] : photoAns?.label || 'Let them guess');
+    const addressText = customs[photoQ?.id] ? `The guest asked to be addressed like this: "${clip(customs[photoQ.id], 80)}". Respect it.` : photoAns?.address || '';
+    const photo = gendered ? gender : 'plain';
+    const guestId = /^[\w-]{6,40}$/.test(b.guestId || '') ? b.guestId : newId();
     const s = {
-      id: newId(), name, slug, beatIdx: 0, chatInBeat: 0, idle: 0, mood: 0, transcript: [], startedAt: Date.now(), done: false,
-      passport: { country: c.name, continent: c.continent, tier: c.tier, role: role.label, roleText: role.long, age: age.label, ageText: age.long, secret: sec.label, secretText: sec.long, gossip: gos.label, gossipKey: answers.yearly_gossip, gossipText: gos.long, comfort, drama, number: 'TN' + String(Math.floor(Math.random() * 1e7)).padStart(7, '0') },
+      id: newId(), guestId, name, slug, beatIdx: 0, chatInBeat: 0, idle: 0, mood: 0, transcript: [], startedAt: Date.now(), done: false,
+      passport: { country: c.name, continent: c.continent, tier: c.tier, role: role.label, roleText: role.long, age: age.label, ageText: age.long, secret: sec.label, secretText: sec.long, gossip: gos.label, gossipKey: answers.yearly_gossip, gossipText: gos.long, comfort, drama, gender, genderLabel, addressText, photo, number: 'TN' + String(Math.floor(Math.random() * 1e7)).padStart(7, '0') },
     };
     sessions.set(s.id, s);
+    saveGuest(guestId, (g) => ({ ...g, id: guestId, name, answers, customs, gender, createdAt: g.createdAt || new Date().toISOString(), lastInterviewAt: new Date().toISOString() }));
     ensureTable(slug).catch((e) => console.error('table gen failed', e)); // warm up while the stamp animates
     s.catchUp = catchUp(slug).catch(() => {});
-    return { sid: s.id, passport: s.passport, stampLine: airport.officer.stampLine.replace('{country}', c.name).replace('{continent}', c.continent).replace('{role}', role.label.toLowerCase().replace(/^the /, '')), hasSheet: !!loadTable(slug) };
+    return { sid: s.id, guestId, passport: s.passport, stampLine: airport.officer.stampLine.replace('{country}', c.name).replace('{continent}', c.continent).replace('{role}', role.label.toLowerCase().replace(/^the /, '')), hasSheet: !!loadTable(slug) };
   },
+
+  // Returning visitor: same passport, same family, and they remember.
+  'POST /api/return': async (b) => {
+    const g = getGuest(b.guestId);
+    const last = g?.visits?.[g.visits.length - 1];
+    if (!last) throw httpErr(404, 'no previous visit');
+    refreshWorld();
+    const s = { ...structuredClone(last.session), id: newId(), guestId: g.id, beatIdx: 0, chatInBeat: 0, idle: 0, mood: 0, transcript: [], startedAt: Date.now(), done: false };
+    s.returning = { visits: g.visits.length, lastFate: last.fate, lastStamp: last.stamp, lastVerdict: last.verdict, lastAt: last.at };
+    sessions.set(s.id, s);
+    s.catchUp = catchUp(s.slug, last.at).catch(() => {});
+    const since = timeline(s.slug).filter((e) => e.at > last.at);
+    return { sid: s.id, guestId: g.id, name: s.name, passport: s.passport, returning: s.returning, since };
+  },
+  'GET /api/guest': (b, url) => {
+    const g = getGuest(url.searchParams.get('id'));
+    if (!g) return { known: false };
+    const last = g.visits?.[g.visits.length - 1];
+    return { known: true, name: g.name, visits: g.visits?.length || 0, last: last && { country: last.session.passport.country, fate: last.fate, at: last.at } };
+  },
+  'GET /api/timeline': (b, url) => ({ slug: url.searchParams.get('slug'), events: timeline(url.searchParams.get('slug')) }),
 
   'POST /api/begin': async (b) => {
     const s = sessions.get(b.sid); if (!s) throw httpErr(404, 'no such guest');
@@ -310,11 +400,11 @@ const api = {
     const l = getLedger(s.slug);
     const narr = s.table.setting?.sensory || s.table.holiday.summary;
     s.transcript.push({ speaker: 'narrator', text: narr });
-    const open = await direct(s, `The guest has just walked in. The uncle roasts them from their passport (role, how old they feel, the gossip; never say a number for their age) in one line, warmly sharp. Then ONE relative greets them in their own way, possibly mentioning the last guest in the ledger or the gossip. 2 lines total.`);
+    const open = await direct(s, s.returning ? `The guest has come BACK. They walk in again. The elder or the uncle recognises them at once and says something specific about last time; another relative tells them one thing that happened since they left. 2 lines.` : `The guest has just walked in. The uncle roasts them from their passport (role, how old they feel, the gossip; never say a number for their age) in one line, warmly sharp. Then ONE relative greets them in their own way, possibly mentioning the last guest in the ledger or the gossip. 2 lines total.`);
     s.transcript.push(...open.lines);
     return {
-      table: publicTable(s.table), narration: narr, lines: open.lines, beat: beatPayload(s),
-      ledger: { count: l.guests.length, last: l.guests.slice(-3).reverse().map((g) => ({ name: g.name, fate: g.fate, role: g.role })), happenings: l.happenings.slice(-1).map((h) => h.text) },
+      table: publicTable(s.table), narration: narr, lines: open.lines, beat: beatPayload(s), returning: s.returning || null,
+      ledger: { count: l.guests.length, last: l.guests.slice(-3).reverse().map((g) => ({ name: g.name, fate: g.fate, role: g.role })), happenings: (s.returning ? l.happenings.filter((h) => h.at > s.returning.lastAt).slice(-3) : l.happenings.slice(-1)).map((h) => h.text) },
     };
   },
 
@@ -370,10 +460,12 @@ Output JSON only: {"fate":"good|bad|strange","stamp":"<2-4 word stamp text in ca
       passport: s.passport, table: publicTable(s.table), minutes: Math.round((Date.now() - s.startedAt) / 6000) / 10,
     };
     const l = getLedger(s.slug);
-    l.guests.push({ name: s.name, role: s.passport.role, age: s.passport.age, fate, stamp: result.stamp, verdict: result.verdict, gossipForNextGuest: result.gossipForNextGuest, at: new Date().toISOString() });
+    l.guests.push({ guestId: s.guestId, returning: !!s.returning, name: s.name, gender: s.passport.gender, role: s.passport.role, age: s.passport.age, fate, stamp: result.stamp, verdict: result.verdict, gossipForNextGuest: result.gossipForNextGuest, at: new Date().toISOString() });
     result.guestNumber = l.guests.length;
     saveLedger(s.slug, l);
     s.fate = result; s.done = true;
+    if (s.guestId) saveGuest(s.guestId, (g) => ({ ...g, visits: [...(g.visits || []), { slug: s.slug, at: new Date().toISOString(), fate, stamp: result.stamp, verdict: result.verdict, session: { name: s.name, slug: s.slug, passport: s.passport } }] }));
+    result.timeline = timeline(s.slug, 12);
     return result;
   },
 
@@ -384,9 +476,10 @@ Output JSON only: {"fate":"good|bad|strange","stamp":"<2-4 word stamp text in ca
 
 // ---------- the family keeps living when you're gone ----------
 // Sprites pause when idle, so also catch a table up lazily when a new guest is stamped for it.
-async function catchUp(slug) {
+async function catchUp(slug, sinceIso) {
   const l = getLedger(slug);
   if (!l.guests.length || llm.isMock) return;
+  if (sinceIso) { if (!l.happenings.some((h) => h.at > sinceIso)) await happenAt(l); return; }
   const last = Math.max(new Date(l.guests[l.guests.length - 1].at).getTime(), new Date(l.happenings[l.happenings.length - 1]?.at || 0).getTime());
   if (Date.now() - last < OFFSTAGE_MINUTES * 60000) return;
   await happenAt(l);
@@ -422,7 +515,7 @@ http.createServer(async (req, res) => {
     for await (const chunk of req) { body += chunk; if (body.length > 20000) break; }
     const t0 = Date.now();
     try {
-      const out = await api[key](body ? JSON.parse(body) : {});
+      const out = await api[key](body ? JSON.parse(body) : {}, url);
       res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(out));
     } catch (e) {
       res.writeHead(e.code || 500, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: e.message }));
